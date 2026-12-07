@@ -17,17 +17,14 @@
       --bg-elevated: #181715;
       --bg-card: #1F1D1A;
       --bg-card-hover: #282521;
-      --bg-glass: rgba(29, 27, 25, 0.92);
       --border-hairline: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text-primary: #F6F3EE;
       --text-secondary: #B7B0A4;
       --text-muted: #7B746A;
       --accent: #E06A38;
-      --accent-soft: rgba(224, 106, 56, 0.18);
       --fire-grad: linear-gradient(135deg, #2A1910 0%, #191614 65%, #141312 100%);
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Fraunces', Georgia, serif;
       --font-mono: 'Space Mono', monospace;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -83,7 +80,7 @@
     .scroll-view {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px calc(156px + var(--safe-bottom));
+      padding: 18px 16px calc(184px + var(--safe-bottom));
     }
 
     .greeting-header {
@@ -244,11 +241,11 @@
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .portrait-card {
-      width: 148px;
+      width: 144px;
       flex-shrink: 0;
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
@@ -259,7 +256,7 @@
 
     .portrait-art {
       width: 100%;
-      height: 164px;
+      height: 144px;
       object-fit: cover;
       display: block;
       background-color: var(--bg-elevated);
@@ -472,22 +469,23 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .ranked-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
-      background-color: transparent;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
       min-width: 0;
     }
 
-    .ranked-item:active,
     .ranked-item.active {
-      background-color: var(--bg-card);
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
     }
 
     .rank-num {
@@ -507,7 +505,7 @@
       border-radius: 7px;
       object-fit: cover;
       flex-shrink: 0;
-      background-color: var(--bg-card);
+      background-color: var(--bg-elevated);
     }
 
     .ranked-info {
@@ -984,7 +982,7 @@
 
     .toast-banner {
       position: fixed;
-      bottom: calc(136px + var(--safe-bottom));
+      bottom: calc(142px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       background-color: #2A2724;
@@ -1178,76 +1176,84 @@
     const YOUTUBE_API_KEY = 'AIzaSyDvegLDnaBgmBNZ5JyVCVxOjj7Yk1be7T8';
 
     function makeCover(bg, fg, title, sub) {
+      const safeTitle = String(title || 'SONORA').slice(0, 18);
+      const safeSub = String(sub || 'Mobile Sound').slice(0, 22);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
-        <rect width="360" height="360" fill="${bg}"/>
-        <circle cx="248" cy="148" r="78" fill="${fg}" fill-opacity="0.22"/>
-        <circle cx="248" cy="148" r="34" fill="${fg}"/>
-        <text x="26" y="274" fill="#F6F3EE" font-family="sans-serif" font-size="24" font-weight="700">${title}</text>
-        <text x="26" y="304" fill="#B7B0A4" font-family="sans-serif" font-size="14">${sub}</text>
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg}"/>
+            <stop offset="100%" stop-color="#11100F"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="360" fill="url(#g)"/>
+        <circle cx="256" cy="132" r="82" fill="${fg}" fill-opacity="0.24"/>
+        <circle cx="256" cy="132" r="32" fill="${fg}"/>
+        <text x="26" y="274" fill="#F6F3EE" font-family="sans-serif" font-size="22" font-weight="700">${safeTitle}</text>
+        <text x="26" y="304" fill="#B7B0A4" font-family="sans-serif" font-size="14">${safeSub}</text>
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    const COVER_DEFAULT = makeCover('#1D1B18', '#E06A38', 'SONORA', 'Mobile Sound');
+    const COVER_DEFAULT = makeCover('#2A1910', '#E06A38', 'SONORA', 'Mobile Sound');
     const MOOD_FILTERS = ['Feel good', 'Relax', 'Sad', 'Energize', 'Romance'];
 
     const STARTER_TRACKS = [
       {
-        id: 'yt-demo-1',
+        id: 'yt-s1',
         title: 'Untuk Mencintaimu',
         artist: 'Seventeen',
         mood: 'Romance',
-        art: 'https://i.ytimg.com/vi/5E7l3w4q9nA/hqdefault.jpg',
+        art: makeCover('#3B1B22', '#E06A38', 'Untuk Mencintaimu', 'Seventeen'),
         sourceType: 'youtube',
         youtubeId: '5E7l3w4q9nA',
         lyricLine: 'Bila masih mungkin waktu kuputar...'
       },
       {
-        id: 'yt-demo-2',
+        id: 'yt-s2',
         title: 'Ku Tak Bisa',
         artist: 'Slank',
         mood: 'Sad',
-        art: 'https://i.ytimg.com/vi/7J8f4k2m1xQ/hqdefault.jpg',
+        art: makeCover('#1D2436', '#6B8CFF', 'Ku Tak Bisa', 'Slank'),
         sourceType: 'youtube',
         youtubeId: '7J8f4k2m1xQ',
         lyricLine: 'Ku tak bisa jauh darimu...'
       },
       {
-        id: 'yt-demo-3',
+        id: 'yt-s3',
         title: 'Dunia Yang Nanti',
         artist: 'Raim Laode',
         mood: 'Feel good',
-        art: 'https://i.ytimg.com/vi/9P2x7v8c3mN/hqdefault.jpg',
+        art: makeCover('#1B2F27', '#42C688', 'Dunia Yang Nanti', 'Raim Laode'),
         sourceType: 'youtube',
         youtubeId: '9P2x7v8c3mN',
         lyricLine: 'Langkah kecil menuju hari esok...'
       },
       {
-        id: 'yt-demo-4',
+        id: 'yt-s4',
         title: 'Serana',
         artist: 'For Revenge',
         mood: 'Sad',
-        art: 'https://i.ytimg.com/vi/3K9m2x5v7nL/hqdefault.jpg',
+        art: makeCover('#2E1D33', '#C471ED', 'Serana', 'For Revenge'),
         sourceType: 'youtube',
         youtubeId: '3K9m2x5v7nL',
         lyricLine: 'Tak perlu kau sesali...'
       },
       {
-        id: 'yt-demo-5',
+        id: 'yt-s5',
         title: 'Separuh Aku',
         artist: 'Noah',
         mood: 'Energize',
-        art: 'https://i.ytimg.com/vi/L5p0H3w8k2M/hqdefault.jpg',
+        art: makeCover('#332214', '#F59E0B', 'Separuh Aku', 'Noah'),
         sourceType: 'youtube',
         youtubeId: 'L5p0H3w8k2M',
         lyricLine: 'Dengar laraku suara hati ini...'
       },
       {
-        id: 'yt-demo-6',
+        id: 'yt-s6',
         title: 'Serdadu',
         artist: 'Iwan Fals',
         mood: 'Relax',
-        art: 'https://i.ytimg.com/vi/8N4v1c6x9pQ/hqdefault.jpg',
+        art: makeCover('#1F2933', '#38BDF8', 'Serdadu', 'Iwan Fals'),
         sourceType: 'youtube',
         youtubeId: '8N4v1c6x9pQ',
         lyricLine: 'Di ujung jalan sunyi...'
@@ -1339,12 +1345,11 @@
                   this.hooks.onEnded();
                 }
               },
-              onError: () => {
+              onError: (ev) => {
                 if (this.driver === 'youtube') {
                   this.playing = false;
                   this.hooks.onPlayState(false);
-                  this.hooks.onError('Video YouTube ini membatasi embed. Pindah ke lagu berikutnya...');
-                  setTimeout(() => this.hooks.onEnded(), 1500);
+                  this.hooks.onError('Video ini tidak dapat diputar di embed. Cari lagu lain di menu Cari atau tempel Link YouTube.');
                 }
               }
             }
@@ -1407,7 +1412,7 @@
 
       toggle() {
         if (!this.track) {
-          showToast('Pilih lagu atau tambah link YouTube');
+          showToast('Pilih lagu atau cari di menu Cari');
           return;
         }
         if (this.driver === 'youtube') {
@@ -1418,7 +1423,7 @@
             this.pendingYtId = this.track.youtubeId;
             this.pendingYtAuto = true;
             openNowPlaying(true);
-            showToast('Menyiapkan pemutar YouTube...');
+            showToast('Membuka pemutar YouTube...');
           }
         } else {
           if (this.audio.paused) this.audio.play().catch(() => {});
@@ -1446,7 +1451,7 @@
       }
     }
 
-    const STORAGE_KEY = 'sonora_mobile_v1';
+    const STORAGE_KEY = 'sonora_mobile_v2';
     const prevSaved = (() => {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
     })();
@@ -1463,10 +1468,10 @@
       ytResults: [],
       ytLoading: false,
       ytError: '',
-      currentId: prevSaved?.currentId || STARTER_TRACKS[0].id,
+      currentId: STARTER_TRACKS[0].id,
       favorites: prevSaved?.favorites || [],
-      history: prevSaved?.history || ['yt-demo-1', 'yt-demo-2', 'yt-demo-3'],
-      playCounts: prevSaved?.playCounts || { 'yt-demo-5': 12, 'yt-demo-1': 9, 'yt-demo-3': 7 },
+      history: prevSaved?.history || ['yt-s1', 'yt-s2', 'yt-s3'],
+      playCounts: prevSaved?.playCounts || { 'yt-s5': 12, 'yt-s1': 9, 'yt-s3': 7 },
       playlists: prevSaved?.playlists || [],
       shuffle: false,
       repeat: 'off',
@@ -1490,7 +1495,6 @@
           }
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          currentId: state.currentId,
           favorites: state.favorites,
           history: state.history.slice(0, 20),
           playCounts: state.playCounts,
@@ -1505,7 +1509,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+      el._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function fmtClock(sec) {
@@ -1704,15 +1708,19 @@
         const parser = new DOMParser();
         const dec = (s) => parser.parseFromString(s || '', 'text/html').body.textContent || s;
 
-        state.ytResults = (j.items || []).map(it => ({
-          id: 'yt-' + it.id.videoId,
-          title: dec(it.snippet.title),
-          artist: dec(it.snippet.channelTitle),
-          art: it.snippet.thumbnails?.high?.url || `https://i.ytimg.com/vi/${it.id.videoId}/hqdefault.jpg`,
-          sourceType: 'youtube',
-          youtubeId: it.id.videoId,
-          lyricLine: dec(it.snippet.channelTitle)
-        }));
+        state.ytResults = (j.items || []).map(it => {
+          const titleClean = dec(it.snippet.title);
+          const artistClean = dec(it.snippet.channelTitle);
+          return {
+            id: 'yt-' + it.id.videoId,
+            title: titleClean,
+            artist: artistClean,
+            art: makeCover('#261A14', '#E06A38', titleClean, artistClean),
+            sourceType: 'youtube',
+            youtubeId: it.id.videoId,
+            lyricLine: artistClean
+          };
+        });
       } catch (e) {
         state.ytError = `Pencarian gagal: ${e.message}`;
       } finally {
@@ -1773,9 +1781,9 @@
         : state.tracks;
 
       const continueCards = [
-        { title: 'Raim Laode', sub: '4 lagu', art: state.tracks[2]?.art || COVER_DEFAULT, id: state.tracks[2]?.id || state.currentId },
-        { title: 'Noah', sub: '5 lagu', art: state.tracks[4]?.art || COVER_DEFAULT, id: state.tracks[4]?.id || state.currentId },
-        { title: 'Di Ujung Jalan', sub: 'Campuran', art: state.tracks[5]?.art || COVER_DEFAULT, id: state.tracks[5]?.id || state.currentId }
+        { title: 'Raim Laode', sub: 'Feel good · Mix', art: state.tracks[2]?.art || COVER_DEFAULT, id: state.tracks[2]?.id || state.currentId },
+        { title: 'Noah', sub: 'Energize · Mix', art: state.tracks[4]?.art || COVER_DEFAULT, id: state.tracks[4]?.id || state.currentId },
+        { title: 'Iwan Fals', sub: 'Relax · Mix', art: state.tracks[5]?.art || COVER_DEFAULT, id: state.tracks[5]?.id || state.currentId }
       ];
 
       const suggestionsList = state.selectedMood ? moodFiltered : state.tracks;
@@ -2319,7 +2327,7 @@
         title,
         artist,
         mood: 'Feel good',
-        art: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+        art: makeCover('#261A14', '#E06A38', title, artist),
         sourceType: 'youtube',
         youtubeId: vid,
         lyricLine: artist
@@ -2336,12 +2344,13 @@
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       files.forEach((f, idx) => {
+        const cleanName = f.name.replace(/\.[^/.]+$/, '');
         const trk = {
           id: 'loc-' + Date.now() + '-' + idx,
-          title: f.name.replace(/\.[^/.]+$/, ''),
+          title: cleanName,
           artist: 'Perangkat',
           mood: 'Relax',
-          art: COVER_DEFAULT,
+          art: makeCover('#1D2436', '#6B8CFF', cleanName, 'Perangkat'),
           sourceType: 'audio',
           isLocal: true,
           audioUrl: URL.createObjectURL(f),
