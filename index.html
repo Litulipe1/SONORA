@@ -1428,7 +1428,7 @@
     const YOUTUBE_API_KEY = 'AIzaSyDvegLDnaBgmBNZ5JyVCVxOjj7Yk1be7T8';
 
     /* =========================================================================
-1. PWA MANIFEST & SERVICE WORKER BOOTSTRAP
+       1. PWA MANIFEST & SERVICE WORKER BOOTSTRAP
        ========================================================================= */
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -1484,7 +1484,7 @@
     });
 
     /* =========================================================================
-2. DEFAULT COVER GENERATOR
+       2. DEFAULT COVER GENERATOR
        ========================================================================= */
     function makeDefaultCover(bg, accent, label, sub) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
@@ -1504,7 +1504,7 @@
     const TRACK_DATA = [];
 
     /* =========================================================================
-3. UNIFIED DUAL-DRIVER PLAYER
+       3. UNIFIED DUAL-DRIVER PLAYER
        ========================================================================= */
     class SonoraPlayerEngine {
       constructor(callbacks) {
@@ -1732,15 +1732,16 @@
     }
 
     /* =========================================================================
-4. STATE & PERSISTENCE
+       4. STATE & PERSISTENCE
        ========================================================================= */
     const STORE_KEY = 'sonora_pwa_state_v4';
     const savedData = (() => {
       try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { return null; }
     })();
+    const savedTracksFromStore = savedData?.savedTracks || [];
 
     const state = {
-      tracks: [...TRACK_DATA],
+      tracks: [...savedTracksFromStore, ...TRACK_DATA],
       ytSearchResults: [],
       ytSearching: false,
       ytError: '',
@@ -1762,11 +1763,25 @@
 
     function persistState() {
       try {
+        const neededIds = new Set([
+          ...state.favorites,
+          ...state.history.slice(0, 25),
+          ...state.playlists.flatMap(p => p.trackIds || [])
+        ]);
+        const savedTracks = [];
+        neededIds.forEach(id => {
+          const trk = state.tracks.find(t => t.id === id) || state.ytSearchResults.find(t => t.id === id);
+          if (trk && !trk.isLocal) {
+            savedTracks.push(trk);
+          }
+        });
+
         localStorage.setItem(STORE_KEY, JSON.stringify({
           currentTrackId: state.currentTrackId,
           favorites: state.favorites,
           playlists: state.playlists,
           history: state.history.slice(0, 25),
+          savedTracks,
           shuffle: state.shuffle,
           repeat: state.repeat,
           theme: state.theme,
@@ -1796,7 +1811,7 @@
     }
 
     /* =========================================================================
-5. YOUTUBE DATA API v3 LIVE MUSIC SEARCH
+       5. YOUTUBE DATA API v3 LIVE MUSIC SEARCH
        ========================================================================= */
     async function searchYouTubeCatalog(query) {
       const q = (query || state.searchQuery).trim();
@@ -1863,7 +1878,7 @@
     }
 
     /* =========================================================================
-6. MEDIA SESSION API & PLAYBACK ACTIONS
+       6. MEDIA SESSION API & PLAYBACK ACTIONS
        ========================================================================= */
     function updateMediaSession(track) {
       if (!('mediaSession' in navigator) || !track) return;
@@ -1987,7 +2002,7 @@
     }
 
     /* =========================================================================
-7. LYRICS & QUEUE DRAWERS
+       7. LYRICS & QUEUE DRAWERS
        ========================================================================= */
     function renderLyricsDrawer() {
       const trk = getTrack(state.currentTrackId);
@@ -2060,7 +2075,7 @@
     }
 
     /* =========================================================================
-8. PAGE VIEWS
+       8. PAGE VIEWS
        ========================================================================= */
     function renderTrackItemHtml(t, idx, playlistId = null, isSearchResult = false) {
       const isCur = t.id === state.currentTrackId;
@@ -2405,7 +2420,7 @@
     }
 
     /* =========================================================================
-9. NAVIGATION, PLAYLISTS, YOUTUBE INPUT & SETTINGS HANDLERS
+       9. NAVIGATION, PLAYLISTS, YOUTUBE INPUT & SETTINGS HANDLERS
        ========================================================================= */
     function navigate(page) {
       state.page = page;
@@ -2454,13 +2469,24 @@
     function toggleTrackInPl(plId, trackId) {
       const pl = state.playlists.find(p => p.id === plId);
       if (!pl) return;
-      if (pl.trackIds.includes(trackId)) {
-        pl.trackIds = pl.trackIds.filter(id => id !== trackId);
+
+      if (!state.tracks.find(t => t.id === trackId)) {
+        const fromSearch = state.ytSearchResults.find(t => t.id === trackId);
+        if (fromSearch) state.tracks.unshift(fromSearch);
+      }
+
+      const idx = pl.trackIds.indexOf(trackId);
+      if (idx >= 0) {
+        pl.trackIds.splice(idx, 1);
+        showToast(`Dihapus dari "${pl.name}"`);
       } else {
         pl.trackIds.push(trackId);
+        showToast(`Tersimpan ke "${pl.name}"`);
       }
+
       persistState();
       openPlaylistModal(trackId);
+      renderSidebarPlaylists();
       renderPage();
     }
 
@@ -2511,7 +2537,7 @@
     }
 
     /* =========================================================================
-10. EVENT LISTENERS & INITIALIZATION
+       10. EVENT LISTENERS & INITIALIZATION
        ========================================================================= */
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.page));
