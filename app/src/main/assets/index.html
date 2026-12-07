@@ -2,54 +2,34 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#171614" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0C0B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SONORA" />
-  <title>SONORA — Independent Sound Journal</title>
+  <title>SONORA — Mobile Sound</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #171614;
-      --bg-sidebar: #131210;
-      --bg-surface: #1F1E1B;
-      --bg-elevated: #272521;
-      --bg-hover: #2E2C27;
-      --border-subtle: #2D2B26;
-      --border-strong: #3E3B34;
-      --text-primary: #F4EFE6;
-      --text-secondary: #B5AEA2;
-      --text-muted: #7C756A;
-      --accent: #D66232;
-      --accent-hover: #E57444;
-      --accent-soft: rgba(214, 98, 50, 0.14);
-      --danger: #D9534F;
-
-      --font-serif: 'Fraunces', Georgia, serif;
+      --bg-base: #0D0C0B;
+      --bg-elevated: #181715;
+      --bg-card: #1F1D1A;
+      --bg-card-hover: #282521;
+      --bg-glass: rgba(29, 27, 25, 0.92);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F6F3EE;
+      --text-secondary: #B7B0A4;
+      --text-muted: #7B746A;
+      --accent: #E06A38;
+      --accent-soft: rgba(224, 106, 56, 0.18);
+      --fire-grad: linear-gradient(135deg, #2A1910 0%, #191614 65%, #141312 100%);
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
       --font-mono: 'Space Mono', monospace;
-
-      --sidebar-w: 236px;
-      --player-h: 84px;
-    }
-
-    body.theme-ivory {
-      --bg-app: #F5F1E8;
-      --bg-sidebar: #EDE7DA;
-      --bg-surface: #EBE4D5;
-      --bg-elevated: #E3DAC8;
-      --bg-hover: #DCD2BE;
-      --border-subtle: #D5CBB7;
-      --border-strong: #C2B69F;
-      --text-primary: #1B1917;
-      --text-secondary: #57524A;
-      --text-muted: #847D72;
-      --accent: #C85628;
-      --accent-hover: #B4481D;
-      --accent-soft: rgba(200, 86, 40, 0.12);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -57,17 +37,25 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     html, body {
+      width: 100%;
       height: 100%;
-      background-color: var(--bg-app);
+      background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input {
@@ -80,623 +68,455 @@
 
     button { cursor: pointer; }
 
-    /* App Shell */
-    .app-shell {
-      display: grid;
-      grid-template-columns: var(--sidebar-w) 1fr;
-      height: calc(100vh - var(--player-h));
-      width: 100vw;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-subtle);
+    .phone-app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--bg-base);
       display: flex;
       flex-direction: column;
-      padding: 24px 16px 18px;
+      overflow: hidden;
+    }
+
+    .scroll-view {
+      flex: 1;
       overflow-y: auto;
-      z-index: 40;
+      padding: 18px 16px calc(156px + var(--safe-bottom));
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 8px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-mark::after {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--text-primary);
-    }
-
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .nav-group { margin-bottom: 22px; }
-
-    .nav-heading {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 0 10px;
-      margin-bottom: 8px;
+    .greeting-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-top: 4px;
     }
 
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    .greeting-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .nav-btn {
-      width: 100%;
+    .library-top-left {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: background-color 0.15s ease, color 0.15s ease;
-      text-align: left;
     }
 
-    .nav-btn:hover {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .nav-btn.active {
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .nav-btn.active svg { color: var(--accent); }
-
-    .pill-mini-btn {
-      background-color: var(--accent);
-      color: #FFF;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 99px;
-    }
-
-    .pill-mini-btn:hover { background-color: var(--accent-hover); }
-
-    .playlist-scroll {
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .pl-item-btn {
-      width: 100%;
-      display: flex;
+    .user-avatar-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4768E8 0%, #8E54E9 100%);
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-radius: 7px;
+      justify-content: center;
       font-size: 13px;
-      color: var(--text-secondary);
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .pl-item-btn:hover, .pl-item-btn.active {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-    }
-
-    .pl-item-btn.active {
-      border-left: 2px solid var(--accent);
-      padding-left: 10px;
-    }
-
-    /* Main Workspace */
-    .main-area {
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      position: relative;
-      min-width: 0;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      background-color: var(--bg-app);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      max-width: 520px;
-      min-width: 0;
-    }
-
-    .mobile-toggle {
-      display: none;
-      padding: 8px;
-      border-radius: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      font-weight: 700;
+      color: #FFF;
       flex-shrink: 0;
     }
 
-    .search-pill {
+    .library-top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      min-width: 0;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 99px;
-      padding: 7px 14px;
-      transition: border-color 0.15s ease;
+      gap: 6px;
     }
 
-    .search-pill:focus-within { border-color: var(--accent); }
-
-    .search-pill input {
-      width: 100%;
-      min-width: 0;
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    .search-pill input::placeholder { color: var(--text-muted); }
-
-    .search-go-btn {
+    .chip-action-btn {
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--accent);
-      white-space: nowrap;
-      padding: 2px 6px;
-      flex-shrink: 0;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .btn-top-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 500;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      white-space: nowrap;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-top-action:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-elevated);
-    }
-
-    .btn-install-app {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFF;
-      font-weight: 600;
-    }
-
-    .btn-install-app:hover { background-color: var(--accent-hover); }
-
-    .page-body {
-      padding: 28px 36px 64px;
-      max-width: 1360px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* Editorial Headings */
-    .welcome-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .page-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
-    }
-
-    .kicker-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Featured & Empty Banner */
-    .featured-banner {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 34px;
-    }
-
-    .featured-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      min-width: 0;
-    }
-
-    .featured-art {
-      width: 138px;
-      height: 138px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border-strong);
-      flex-shrink: 0;
-    }
-
-    .featured-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-    }
-
-    .featured-title {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.15;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .featured-sub {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .featured-desc {
-      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
-      max-width: 540px;
-    }
-
-    .featured-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-
-    .btn-accent {
-      background-color: var(--accent);
-      color: #FFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-accent:hover { background-color: var(--accent-hover); }
-
-    .btn-ghost {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 9px 16px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: border-color 0.15s ease;
-    }
-
-    .btn-ghost:hover { border-color: var(--accent); }
-
-    /* Section Header */
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-
-    .sec-title {
-      font-family: var(--font-serif);
-      font-size: 23px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .sec-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .sec-link {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
       white-space: nowrap;
     }
 
-    /* Recently Played 3-Col Strip */
-    .recent-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 34px;
+    .chip-action-btn:active,
+    .chip-action-btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
     }
 
-    .recent-tile {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 8px 12px 8px 8px;
+    .quick-2col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .quick-2col-tile {
       display: flex;
       align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      gap: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 5px;
+      text-align: left;
       min-width: 0;
+      transition: background-color 0.14s ease;
     }
 
-    .recent-tile:hover {
-      background-color: var(--bg-elevated);
+    .quick-2col-tile:active,
+    .quick-2col-tile.playing {
+      background-color: var(--bg-card-hover);
       border-color: var(--border-strong);
     }
 
-    .recent-thumb {
-      width: 48px;
-      height: 48px;
+    .quick-2col-art {
+      width: 44px;
+      height: 44px;
       border-radius: 7px;
       object-fit: cover;
       flex-shrink: 0;
+      background-color: var(--bg-elevated);
     }
 
-    .recent-meta { min-width: 0; flex: 1; }
+    .quick-2col-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.22;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-    .recent-name {
-      font-size: 13.5px;
+    .mood-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mood-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mood-pill.active {
+      background-color: var(--text-primary);
+      color: var(--bg-base);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-heading {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-meta-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .h-scroll-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 24px;
+    }
+
+    .portrait-card {
+      width: 148px;
+      flex-shrink: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .portrait-art {
+      width: 100%;
+      height: 164px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--bg-elevated);
+    }
+
+    .portrait-body {
+      padding: 10px 11px 12px;
+    }
+
+    .portrait-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portrait-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .square-card {
+      width: 132px;
+      flex-shrink: 0;
+      text-align: left;
+    }
+
+    .square-art {
+      width: 132px;
+      height: 132px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 7px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .square-title {
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .recent-info {
-      font-size: 12px;
+    .square-sub {
+      font-size: 11.5px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Album Cards Grid */
-    .album-grid {
+    .sort-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sort-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .col-3-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 10px;
+      margin-bottom: 24px;
     }
 
-    .album-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      transition: background-color 0.18s ease, transform 0.18s ease;
+    .col-3-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      min-width: 0;
     }
 
-    .album-card:hover {
-      background-color: var(--bg-elevated);
-      transform: translateY(-2px);
-    }
-
-    .album-art-wrap {
-      position: relative;
+    .col-3-art-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 12px;
-      background-color: var(--bg-elevated);
+      background-color: var(--bg-card);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .album-art-wrap img {
+    .col-3-art-wrap.is-artist {
+      border-radius: 50%;
+    }
+
+    .col-3-art {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .hover-play-fab {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFF;
+    .collage-2x2 {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .collage-2x2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .liked-gradient-box {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #4B65E8 0%, #8E95F5 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      color: #FFF;
     }
 
-    .album-card:hover .hover-play-fab {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .card-title {
-      font-size: 14px;
+    .col-3-title {
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 3px;
+      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .card-sub {
-      font-size: 12.5px;
-      color: var(--text-secondary);
+    .col-3-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Compact Track List */
-    .track-list-grid {
+    .pin-dot-icon {
+      color: #36C66A;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .search-top-bar input {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .search-top-bar input::placeholder { color: var(--text-muted); }
+
+    .segment-switch {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 18px;
-      margin-bottom: 36px;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 20px;
     }
 
-    .track-list-single {
+    .segment-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .segment-btn.active {
+      background-color: #2E2B27;
+      color: var(--text-primary);
+    }
+
+    .ranked-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .track-item {
+    .ranked-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background-color: var(--bg-surface);
-      border: 1px solid transparent;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background-color: transparent;
       min-width: 0;
     }
 
-    .track-item:hover {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-subtle);
+    .ranked-item:active,
+    .ranked-item.active {
+      background-color: var(--bg-card);
     }
 
-    .track-item.active {
-      background-color: var(--bg-elevated);
-      border-color: var(--accent);
-    }
-
-    .track-idx {
-      width: 24px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
+    .rank-num {
+      width: 18px;
       text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
       flex-shrink: 0;
     }
 
-    .track-item.active .track-idx { color: var(--accent); font-weight: 700; }
+    .ranked-item.active .rank-num { color: var(--accent); }
 
-    .track-thumb {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
+    .ranked-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 7px;
       object-fit: cover;
       flex-shrink: 0;
+      background-color: var(--bg-card);
     }
 
-    .track-info {
+    .ranked-info {
       flex: 1;
       min-width: 0;
-      cursor: pointer;
+      text-align: left;
     }
 
-    .track-title {
+    .ranked-title {
       font-size: 13.5px;
       font-weight: 600;
       white-space: nowrap;
@@ -704,195 +524,336 @@
       text-overflow: ellipsis;
     }
 
-    .track-item.active .track-title { color: var(--accent); }
+    .ranked-item.active .ranked-title { color: var(--accent); }
 
-    .track-artist {
+    .ranked-artist {
       font-size: 12px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .source-pill {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background-color: var(--bg-app);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-    }
-
-    .track-btns {
+    .row-mini-btns {
       display: flex;
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
     }
 
-    .icon-sm-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      transition: color 0.14s ease, background-color 0.14s ease;
-    }
-
-    .icon-sm-btn:hover {
-      color: var(--text-primary);
-      background-color: var(--bg-hover);
-    }
-
-    .icon-sm-btn.liked { color: var(--accent); }
-
-    /* =========================================================================
-       THREE-SECTION BOTTOM MUSIC PLAYER
-       ========================================================================= */
-    .music-player {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--player-h);
-      background-color: var(--bg-sidebar);
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: 1.1fr 1.4fr 1.1fr;
-      align-items: center;
-      padding: 0 22px;
-      gap: 16px;
-      z-index: 90;
-    }
-
-    .player-left {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-    }
-
-    .player-art {
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border-strong);
-      flex-shrink: 0;
-      background-color: var(--bg-surface);
-    }
-
-    .player-meta {
-      min-width: 0;
-      max-width: 220px;
-    }
-
-    .player-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-artist {
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .transport-row {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .ctrl-icon {
-      color: var(--text-secondary);
+    .mini-icon-btn {
       width: 30px;
       height: 30px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.14s ease, background-color 0.14s ease;
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
-    .ctrl-icon:hover {
-      color: var(--text-primary);
-      background-color: var(--bg-surface);
+    .mini-icon-btn.liked { color: var(--accent); }
+
+    .floating-stack {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(10px + var(--safe-bottom));
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 60;
+      pointer-events: none;
     }
 
-    .ctrl-icon.active { color: var(--accent); }
-
-    .play-circle-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFF;
-      display: inline-flex;
+    .mini-player-pill {
+      pointer-events: auto;
+      background-color: #22201E;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 8px 14px 8px 10px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease, background-color 0.14s ease;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    .play-circle-btn:hover {
-      background-color: var(--accent-hover);
-      transform: scale(1.04);
-    }
-
-    .progress-row {
+    .mini-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 100%;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
     }
 
-    .time-code {
-      font-family: var(--font-mono);
+    .mini-art {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: var(--bg-card);
+    }
+
+    .mini-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-artist {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+    }
+
+    .mini-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+      color: var(--bg-base);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-nav-pill {
+      pointer-events: auto;
+      background-color: #1B1917;
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 22px;
       font-size: 11px;
-      color: var(--text-muted);
-      min-width: 36px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bnav-item.active {
+      background-color: #2B2825;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .now-playing-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #3A342E 0%, #171513 48%, #0D0C0B 100%);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 18px calc(14px + var(--safe-bottom));
+      overflow: hidden;
+    }
+
+    .now-playing-screen.open { display: flex; }
+
+    .np-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .np-context-kicker {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .np-context-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .media-stage-box {
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      max-height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #080807;
+      border: 1px solid var(--border-hairline);
+      position: relative;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .yt-mount-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .yt-mount-layer iframe {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .media-stage-box.yt-audio-mode .yt-mount-layer {
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+    }
+
+    .audio-visual-card {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, rgba(224, 106, 56, 0.22), #141312 72%);
+      padding: 10px;
       text-align: center;
     }
 
-    .seek-bar {
-      position: relative;
-      flex: 1;
-      height: 5px;
-      background-color: var(--bg-elevated);
-      border-radius: 99px;
-      cursor: pointer;
+    .media-stage-box.show-audio-card .audio-visual-card {
+      display: flex;
     }
 
-    .seek-fill {
+    .audio-visual-art {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      margin-bottom: 6px;
+    }
+
+    .av-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .av-toggle-pill {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      min-width: 190px;
+    }
+
+    .av-pill-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .av-pill-btn.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+    }
+
+    .np-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .np-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-artist {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .np-lyric-snippet {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    .np-lyric-snippet strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .np-scrubber-bar {
+      width: 100%;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .np-scrubber-fill {
       height: 100%;
       width: 0%;
-      background-color: var(--accent);
-      border-radius: 99px;
+      background-color: var(--text-primary);
+      border-radius: 999px;
       position: relative;
       pointer-events: none;
     }
 
-    .seek-fill::after {
+    .np-scrubber-fill::after {
       content: '';
       position: absolute;
       right: -5px;
@@ -902,672 +863,448 @@
       height: 11px;
       border-radius: 50%;
       background-color: var(--text-primary);
-      opacity: 0;
-      transition: opacity 0.12s ease;
     }
 
-    .seek-bar:hover .seek-fill::after { opacity: 1; }
+    .np-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
 
-    .player-right {
+    .np-transport {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-shrink: 0;
     }
 
-    .vol-group {
+    .np-main-play {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+      color: var(--bg-base);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .np-vol-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
-    .vol-range {
+    .np-vol-slider {
+      flex: 1;
       -webkit-appearance: none;
       appearance: none;
-      width: 78px;
-      height: 4px;
-      border-radius: 99px;
-      background-color: var(--bg-elevated);
-      cursor: pointer;
+      height: 3px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.24);
     }
 
-    .vol-range::-webkit-slider-thumb {
+    .np-vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background-color: var(--text-primary);
     }
 
-    /* Floating Drawers & Compliant YouTube Stage */
-    .drawer-panel {
-      position: fixed;
-      right: 22px;
-      bottom: calc(var(--player-h) + 12px);
-      width: 380px;
-      max-width: calc(100vw - 24px);
-      max-height: 360px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.45);
-      display: none;
-      flex-direction: column;
-      z-index: 85;
-      overflow: hidden;
-    }
-
-    .drawer-panel.open { display: flex; }
-
-    .drawer-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-subtle);
+    .np-footer-tools {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-top: 4px;
+      flex-shrink: 0;
     }
 
-    .drawer-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .lyric-row {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      line-height: 1.4;
-      color: var(--text-muted);
-      padding: 6px 0;
-      cursor: pointer;
-      transition: color 0.18s ease;
-    }
-
-    .lyric-row:hover { color: var(--text-secondary); }
-    .lyric-row.active { color: var(--accent); font-weight: 600; }
-
-    .yt-stage-box {
-      position: fixed;
-      left: 22px;
-      bottom: calc(var(--player-h) + 12px);
-      width: 280px;
-      max-width: calc(100vw - 24px);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-      z-index: 84;
-      display: none;
-    }
-
-    .yt-stage-box.visible { display: block; }
-
-    .yt-stage-bar {
-      padding: 7px 12px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-secondary);
-      background-color: var(--bg-sidebar);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .yt-frame-holder {
-      width: 280px;
-      max-width: 100%;
-      height: 205px;
-      background-color: #000;
-    }
-
-    .yt-frame-holder iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Modals & Settings */
-    .modal-overlay {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(10, 10, 9, 0.78);
+      background-color: rgba(0, 0, 0, 0.76);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 18px;
-      z-index: 120;
+      z-index: 130;
     }
 
-    .modal-overlay.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-box {
+    .bottom-sheet {
       width: 100%;
-      max-width: 420px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 22px;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border-top: 1px solid var(--border-strong);
+      padding: 20px 18px calc(24px + var(--safe-bottom));
+      max-height: 82vh;
+      overflow-y: auto;
     }
 
-    .modal-field {
+    .sheet-input {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background-color: var(--bg-app);
+      background-color: var(--bg-base);
       border: 1px solid var(--border-strong);
-      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
-      margin-bottom: 12px;
+      color: var(--text-primary);
+      margin-bottom: 10px;
     }
 
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .btn-primary-full {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .setting-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 20px;
+    .btn-secondary-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .toast-msg {
+    .toast-banner {
       position: fixed;
-      bottom: calc(var(--player-h) + 16px);
+      bottom: calc(136px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background-color: var(--bg-elevated);
+      background-color: #2A2724;
       border: 1px solid var(--accent);
       color: var(--text-primary);
-      padding: 8px 18px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      max-width: calc(100vw - 28px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      max-width: 90vw;
       text-align: center;
-      z-index: 140;
+      z-index: 150;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
 
-    .toast-msg.show { opacity: 1; }
-
-    /* Responsive */
-    @media (max-width: 1040px) {
-      .recent-grid { grid-template-columns: repeat(2, 1fr); }
-      .album-grid { grid-template-columns: repeat(2, 1fr); }
-      .track-list-grid { grid-template-columns: 1fr; }
-      .settings-grid { grid-template-columns: 1fr; }
-      .featured-banner { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (max-width: 768px) {
-      :root { --player-h: 102px; }
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar {
-        position: fixed;
-        top: 0;
-        bottom: var(--player-h);
-        left: 0;
-        width: 256px;
-        max-width: 82vw;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .mobile-toggle { display: inline-flex; }
-      .topbar {
-        padding: 10px 14px;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .topbar-left {
-        flex: 1 1 100%;
-        max-width: 100%;
-      }
-      .topbar-actions {
-        width: 100%;
-        justify-content: flex-end;
-        gap: 8px;
-      }
-      .btn-top-action {
-        padding: 6px 12px;
-        font-size: 11.5px;
-      }
-      .page-body { padding: 18px 14px 68px; }
-      .page-title { font-size: 26px; }
-      .featured-banner {
-        padding: 16px;
-        gap: 16px;
-        margin-bottom: 24px;
-      }
-      .featured-title { font-size: 22px; }
-      .recent-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
-      .featured-left { flex-direction: column; align-items: flex-start; gap: 14px; }
-      .featured-art { width: 104px; height: 104px; }
-      .track-item { padding: 8px 10px; gap: 8px; }
-      .track-idx { width: 18px; font-size: 10.5px; }
-      .track-thumb { width: 38px; height: 38px; }
-      .drawer-panel {
-        right: 12px;
-        left: 12px;
-        bottom: calc(var(--player-h) + 10px);
-        width: auto;
-        max-height: 250px;
-      }
-      .yt-stage-box {
-        left: 12px;
-        right: 12px;
-        bottom: calc(var(--player-h) + 10px);
-        width: auto;
-        max-width: calc(100vw - 24px);
-      }
-      .yt-frame-holder {
-        width: 100%;
-        height: 175px;
-      }
-      .music-player {
-        grid-template-columns: 1fr auto;
-        grid-template-rows: auto auto;
-        padding: 8px 12px;
-        gap: 6px 8px;
-      }
-      .player-left { grid-column: 1; grid-row: 1; gap: 10px; }
-      .player-meta { max-width: none; flex: 1; }
-      .player-art { width: 42px; height: 42px; }
-      .player-right { grid-column: 2; grid-row: 1; }
-      .vol-group, #btnFullscreen { display: none; }
-      .player-center { grid-column: 1 / -1; grid-row: 2; gap: 4px; }
-      .transport-row { gap: 12px; }
-    }
+    .toast-banner.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand-box">
-        <div class="brand-mark"></div>
-        <div>
-          <div class="brand-name">SONORA</div>
-          <div class="brand-sub">Sound Journal</div>
-        </div>
-      </div>
+  <div class="phone-app">
+    <main class="scroll-view" id="mainScroll"></main>
 
-      <div class="nav-group">
-        <div class="nav-heading">Navigasi</div>
-        <ul class="nav-list">
-          <li>
-            <button class="nav-btn active" data-page="home">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-              <span>Beranda</span>
-            </button>
-          </li>
-          <li>
-            <button class="nav-btn" data-page="discover">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
-              <span>Temukan</span>
-            </button>
-          </li>
-          <li>
-            <button class="nav-btn" data-page="search">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-              <span>Pencarian</span>
-            </button>
-          </li>
-          <li>
-            <button class="nav-btn" data-page="library">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              <span>Perpustakaan</span>
-            </button>
-          </li>
-          <li>
-            <button class="nav-btn" data-page="recent">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-              <span>Baru Saja Diputar</span>
-            </button>
-          </li>
-          <li>
-            <button class="nav-btn" data-page="settings">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>Pengaturan</span>
-            </button>
-          </li>
-        </ul>
-      </div>
-
-      <div class="nav-group playlist-scroll">
-        <div class="nav-heading">
-          <span>Daftar Putar</span>
-          <button class="pill-mini-btn" id="btnOpenNewPl">+ Baru</button>
-        </div>
-        <ul class="nav-list" id="sidebarPlList"></ul>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="mobile-toggle" id="btnMobileMenu" aria-label="Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    <div class="floating-stack">
+      <div class="mini-player-pill" id="miniPlayerPill">
+        <button class="mini-left" id="btnOpenNowPlaying">
+          <img src="" alt="Cover" class="mini-art" id="miniArt" />
+          <div style="min-width:0; flex:1;">
+            <div class="mini-title" id="miniTitle">Belum ada lagu</div>
+            <div class="mini-artist" id="miniArtist">Ketuk untuk memutar</div>
+          </div>
+        </button>
+        <div class="mini-controls">
+          <button class="mini-icon-btn" id="btnMiniFav" title="Favorit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
           </button>
-          <div class="search-pill">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-            <input type="text" id="searchInput" placeholder="Cari lagu lokal atau YouTube (tekan Enter)..." />
-            <button class="search-go-btn" id="btnSearchYoutube" title="Cari langsung di YouTube">Cari YT</button>
+          <button class="mini-play-btn" id="btnMiniPlay" title="Putar / Jeda">
+            <svg id="miniSvgPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="miniSvgPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnMiniNext" title="Berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="5" width="2.5" height="14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav-pill" aria-label="Navigasi Utama">
+        <button class="bnav-item active" data-tab="home">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5L12 3z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="bnav-item" data-tab="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <span>Cari</span>
+        </button>
+        <button class="bnav-item" data-tab="library">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="4" x2="6" y2="20"/><line x1="11" y1="4" x2="11" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/></svg>
+          <span>Koleksi</span>
+        </button>
+        <button class="bnav-item" data-tab="profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+          <span>Kamu</span>
+        </button>
+      </nav>
+    </div>
+
+    <section class="now-playing-screen" id="nowPlayingScreen">
+      <div>
+        <div class="np-top">
+          <button class="mini-icon-btn" id="btnCloseNowPlaying" title="Tutup">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div style="text-align:center;">
+            <div class="np-context-kicker">Sedang diputar</div>
+            <div class="np-context-title" id="npContextTitle">YouTube Mix</div>
+          </div>
+          <button class="mini-icon-btn" id="btnNpAddPlaylist" title="Simpan ke Playlist">+</button>
+        </div>
+
+        <div class="media-stage-box" id="mediaStageBox">
+          <div class="yt-mount-layer">
+            <div id="ytPlayerMount"></div>
+          </div>
+          <div class="audio-visual-card" id="audioVisualCard">
+            <img src="" alt="Cover" class="audio-visual-art" id="npAudioCover" />
+            <div style="font-size: 11px; color: var(--text-secondary);">Mode Audio Aktif</div>
           </div>
         </div>
 
-        <div class="topbar-actions">
-          <button class="btn-top-action" id="btnOpenYtModal" title="Tempel Link YouTube">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>+ Link YT</span>
-          </button>
-          <button class="btn-top-action btn-install-app" id="btnInstallPwa">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Install App</span>
+        <div class="av-toggle-wrap" id="avToggleWrap">
+          <div class="av-toggle-pill">
+            <button class="av-pill-btn" id="btnModeAudio">Audio</button>
+            <button class="av-pill-btn active" id="btnModeVideo">Video</button>
+          </div>
+        </div>
+
+        <div class="np-meta-row">
+          <div style="min-width:0; flex:1;">
+            <div class="np-title" id="npTitle">Belum ada lagu</div>
+            <div class="np-artist" id="npArtist">SONORA</div>
+          </div>
+          <button class="mini-icon-btn" id="btnNpFav" title="Favorit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
           </button>
         </div>
-      </header>
 
-      <div class="page-body" id="pageContent"></div>
-    </main>
-  </div>
+        <div class="np-lyric-snippet" id="npLyricSnippet">Ketuk Audio / Video untuk beralih tampilan YouTube</div>
+      </div>
 
-  <!-- Compliant YouTube Embedded Video Box (>= 280x205px when YouTube source plays) -->
-  <div class="yt-stage-box" id="ytStageBox">
-    <div class="yt-stage-bar">
-      <span>YOUTUBE EMBED PLAYER</span>
-      <span>ACTIVE</span>
-    </div>
-    <div class="yt-frame-holder">
-      <div id="ytPlayerMount"></div>
-    </div>
-  </div>
-
-  <!-- Floating Lyrics Panel Above Player -->
-  <section class="drawer-panel" id="lyricsDrawer" aria-label="Panel Lirik">
-    <div class="drawer-head">
       <div>
-        <div class="kicker-tag">LIRIK LAGU</div>
-        <div style="font-weight: 600; font-size: 13.5px;" id="lyricsDrawerTitle">—</div>
-      </div>
-      <button class="icon-sm-btn" id="btnCloseLyrics" title="Tutup Lirik">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="drawer-body" id="lyricsDrawerBody"></div>
-  </section>
-
-  <!-- Floating Queue Panel Above Player -->
-  <section class="drawer-panel" id="queueDrawer" aria-label="Antrean Lagu">
-    <div class="drawer-head">
-      <div>
-        <div class="kicker-tag">ANTREAN PEMUTARAN</div>
-        <div style="font-weight: 600; font-size: 13.5px;">Berikutnya</div>
-      </div>
-      <button class="icon-sm-btn" id="btnCloseQueue" title="Tutup Antrean">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="drawer-body" id="queueDrawerBody"></div>
-  </section>
-
-  <!-- Bottom Three-Section Music Player -->
-  <footer class="music-player">
-    <div class="player-left">
-      <img src="" alt="Cover Album" class="player-art" id="playerCoverImg" />
-      <div class="player-meta">
-        <div class="player-title" id="playerTitleText">Belum ada lagu</div>
-        <div class="player-artist" id="playerArtistText">SONORA</div>
-      </div>
-      <button class="icon-sm-btn" id="btnPlayerFav" title="Simpan ke Favorit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
-      </button>
-    </div>
-
-    <div class="player-center">
-      <div class="transport-row">
-        <button class="ctrl-icon" id="btnShuffle" title="Acak (Shuffle)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        </button>
-        <button class="ctrl-icon" id="btnPrev" title="Sebelumnya">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-        </button>
-        <button class="play-circle-btn" id="btnPlayPause" title="Putar / Jeda">
-          <svg id="svgPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <svg id="svgPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        </button>
-        <button class="ctrl-icon" id="btnNext" title="Berikutnya">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-        </button>
-        <button class="ctrl-icon" id="btnRepeat" title="Ulangi (Repeat)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </button>
-      </div>
-
-      <div class="progress-row">
-        <span class="time-code" id="timeElapsed">0:00</span>
-        <div class="seek-bar" id="seekBar">
-          <div class="seek-fill" id="seekFill"></div>
+        <div class="np-scrubber-bar" id="npScrubber">
+          <div class="np-scrubber-fill" id="npScrubberFill"></div>
         </div>
-        <span class="time-code" id="timeDuration">0:00</span>
+        <div class="np-time-row">
+          <span id="npElapsed">0:00</span>
+          <span id="npRemaining">-0:00</span>
+        </div>
+
+        <div class="np-transport">
+          <button class="mini-icon-btn" id="btnNpShuffle" title="Acak">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnNpPrev" title="Sebelumnya">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="5" width="2.5" height="14"/></svg>
+          </button>
+          <button class="np-main-play" id="btnNpPlay" title="Putar / Jeda">
+            <svg id="npSvgPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="npSvgPause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnNpNext" title="Berikutnya">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.5" y="5" width="2.5" height="14"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnNpRepeat" title="Ulangi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <div class="np-vol-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+          <input type="range" class="np-vol-slider" id="npVolSlider" min="0" max="1" step="0.01" value="0.85" />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </div>
+
+        <div class="np-footer-tools">
+          <button class="mini-icon-btn" id="btnNpQueue" title="Antrean">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnNpShare" title="Bagikan">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <button class="mini-icon-btn" id="btnNpSleep" title="Sleep Timer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="playlistModal">
+      <div class="bottom-sheet">
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;" id="plModalTitle">Simpan ke Playlist</div>
+        <div id="plModalItems" style="margin-bottom: 14px;"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" class="sheet-input" id="newPlNameInput" placeholder="Nama playlist baru..." style="margin-bottom:0; flex:1;" />
+          <button class="btn-secondary-pill" style="background:var(--accent); color:#FFF; border:none;" id="btnSaveNewPl">Buat</button>
+        </div>
+        <div style="margin-top: 14px; text-align: right;">
+          <button class="btn-secondary-pill" id="btnClosePlModal">Tutup</button>
+        </div>
       </div>
     </div>
 
-    <div class="player-right">
-      <button class="ctrl-icon" id="btnToggleLyrics" title="Lirik Lagu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-      </button>
-
-      <button class="ctrl-icon" id="btnToggleQueue" title="Antrean Lagu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      </button>
-
-      <div class="vol-group">
-        <button class="ctrl-icon" id="btnMute" title="Bisukan">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        </button>
-        <input type="range" class="vol-range" id="volRange" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
-      </div>
-
-      <button class="ctrl-icon" id="btnFullscreen" title="Layar Penuh">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-      </button>
-    </div>
-  </footer>
-
-  <!-- Modal: Playlist -->
-  <div class="modal-overlay" id="plModal">
-    <div class="modal-box">
-      <div class="kicker-tag" style="margin-bottom: 4px;">KOLEKSI PRIBADI</div>
-      <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 14px;" id="plModalTitle">Simpan ke Playlist</h3>
-      <div id="plModalList" style="max-height: 190px; overflow-y: auto; margin-bottom: 14px;"></div>
-      <div style="display: flex; gap: 8px;">
-        <input type="text" class="modal-field" id="newPlInput" placeholder="Nama playlist baru..." style="margin-bottom:0;" />
-        <button class="btn-accent" id="btnCreatePl" style="border-radius: 8px;">Buat</button>
-      </div>
-      <div style="margin-top: 14px; text-align: right;">
-        <button class="btn-ghost" id="btnClosePlModal">Tutup</button>
+    <div class="modal-backdrop" id="ytLinkModal">
+      <div class="bottom-sheet">
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Tambah Link YouTube</div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">Tempel link atau ID video YouTube untuk diputar dengan mode Audio / Video.</p>
+        <input type="text" class="sheet-input" id="ytLinkInput" placeholder="https://youtu.be/..." />
+        <input type="text" class="sheet-input" id="ytCustomTitle" placeholder="Judul lagu (opsional)" />
+        <input type="text" class="sheet-input" id="ytCustomArtist" placeholder="Artis / Channel (opsional)" />
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary-pill" style="flex:1;" id="btnCancelYtLink">Batal</button>
+          <button class="btn-primary-full" style="flex:2;" id="btnPlayYtLink">Putar</button>
+        </div>
       </div>
     </div>
+
+    <input type="file" id="audioFileInput" accept="audio/*" multiple hidden />
+    <div class="toast-banner" id="toastBanner"></div>
   </div>
-
-  <!-- Modal: Add YouTube Video -->
-  <div class="modal-overlay" id="ytModal">
-    <div class="modal-box">
-      <div class="kicker-tag" style="margin-bottom: 4px;">YOUTUBE IFRAME STREAM</div>
-      <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 8px;">Putar dari Link YouTube</h3>
-      <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;">
-        Tempel tautan YouTube atau ID video (11 karakter). Pemutar video tampil minimal 280×205 px sesuai syarat YouTube.
-      </p>
-      <input type="text" class="modal-field" id="ytUrlInput" placeholder="Contoh: https://youtu.be/jfKfPfyJRdk" />
-      <input type="text" class="modal-field" id="ytTitleInput" placeholder="Judul lagu (opsional)" />
-      <input type="text" class="modal-field" id="ytArtistInput" placeholder="Nama artis (opsional)" />
-      <div style="display: flex; justify-content: flex-end; gap: 8px;">
-        <button class="btn-ghost" id="btnCloseYtModal">Batal</button>
-        <button class="btn-accent" id="btnConfirmYt">Putar Sekarang</button>
-      </div>
-    </div>
-  </div>
-
-  <input type="file" id="localAudioPicker" accept="audio/*" multiple hidden />
-  <div class="toast-msg" id="toastBox"></div>
 
   <script>
-    /* =========================================================================
-       KONFIGURASI INTERNAL DEVELOPER (Tidak Tampil di UI Pengaturan User)
-       Tempel YouTube Data API v3 Key Anda di bawah ini sebelum upload ke GitHub
-       ========================================================================= */
     const YOUTUBE_API_KEY = 'AIzaSyDvegLDnaBgmBNZ5JyVCVxOjj7Yk1be7T8';
 
-    /* =========================================================================
-1. PWA MANIFEST & SERVICE WORKER BOOTSTRAP
-       ========================================================================= */
-    (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="112" fill="#171614"/>
-        <circle cx="256" cy="256" r="154" fill="none" stroke="#D66232" stroke-width="26"/>
-        <circle cx="256" cy="256" r="46" fill="#F4EFE6"/>
-      </svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
-
-      const manifest = {
-        name: 'SONORA — Independent Sound Journal',
-        short_name: 'SONORA',
-        description: 'Pemutar musik editorial modern untuk desktop dan perangkat mobile.',
-        start_url: location.href,
-        display: 'standalone',
-        background_color: '#171614',
-        theme_color: '#171614',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
-      const appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      appleIcon.href = iconUrl;
-      document.head.appendChild(appleIcon);
-
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => self.clients.claim());
-          self.addEventListener('fetch', e => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-    })();
-
-    let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    /* =========================================================================
-2. DEFAULT COVER GENERATOR
-       ========================================================================= */
-    function makeDefaultCover(bg, accent, label, sub) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-        <rect width="400" height="400" fill="${bg}"/>
-        <rect x="34" y="34" width="142" height="236" fill="${accent}"/>
-        <circle cx="268" cy="182" r="82" fill="#F4EFE6"/>
-        <circle cx="268" cy="182" r="22" fill="${bg}"/>
-        <line x1="34" y1="304" x2="366" y2="304" stroke="#F4EFE6" stroke-opacity="0.25" stroke-width="1.5"/>
-        <text x="34" y="336" fill="#F4EFE6" font-family="Georgia, serif" font-size="21" font-weight="bold">${label}</text>
-        <text x="34" y="362" fill="#F4EFE6" fill-opacity="0.7" font-family="sans-serif" font-size="13">${sub}</text>
+    function makeCover(bg, fg, title, sub) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+        <rect width="360" height="360" fill="${bg}"/>
+        <circle cx="248" cy="148" r="78" fill="${fg}" fill-opacity="0.22"/>
+        <circle cx="248" cy="148" r="34" fill="${fg}"/>
+        <text x="26" y="274" fill="#F6F3EE" font-family="sans-serif" font-size="24" font-weight="700">${title}</text>
+        <text x="26" y="304" fill="#B7B0A4" font-family="sans-serif" font-size="14">${sub}</text>
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    const DEFAULT_COVER = makeDefaultCover('#1F1E1B', '#D66232', 'SONORA', 'Sound Journal');
+    const COVER_DEFAULT = makeCover('#1D1B18', '#E06A38', 'SONORA', 'Mobile Sound');
+    const MOOD_FILTERS = ['Feel good', 'Relax', 'Sad', 'Energize', 'Romance'];
 
-    const TRACK_DATA = [];
+    const STARTER_TRACKS = [
+      {
+        id: 'yt-demo-1',
+        title: 'Untuk Mencintaimu',
+        artist: 'Seventeen',
+        mood: 'Romance',
+        art: 'https://i.ytimg.com/vi/5E7l3w4q9nA/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: '5E7l3w4q9nA',
+        lyricLine: 'Bila masih mungkin waktu kuputar...'
+      },
+      {
+        id: 'yt-demo-2',
+        title: 'Ku Tak Bisa',
+        artist: 'Slank',
+        mood: 'Sad',
+        art: 'https://i.ytimg.com/vi/7J8f4k2m1xQ/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: '7J8f4k2m1xQ',
+        lyricLine: 'Ku tak bisa jauh darimu...'
+      },
+      {
+        id: 'yt-demo-3',
+        title: 'Dunia Yang Nanti',
+        artist: 'Raim Laode',
+        mood: 'Feel good',
+        art: 'https://i.ytimg.com/vi/9P2x7v8c3mN/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: '9P2x7v8c3mN',
+        lyricLine: 'Langkah kecil menuju hari esok...'
+      },
+      {
+        id: 'yt-demo-4',
+        title: 'Serana',
+        artist: 'For Revenge',
+        mood: 'Sad',
+        art: 'https://i.ytimg.com/vi/3K9m2x5v7nL/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: '3K9m2x5v7nL',
+        lyricLine: 'Tak perlu kau sesali...'
+      },
+      {
+        id: 'yt-demo-5',
+        title: 'Separuh Aku',
+        artist: 'Noah',
+        mood: 'Energize',
+        art: 'https://i.ytimg.com/vi/L5p0H3w8k2M/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: 'L5p0H3w8k2M',
+        lyricLine: 'Dengar laraku suara hati ini...'
+      },
+      {
+        id: 'yt-demo-6',
+        title: 'Serdadu',
+        artist: 'Iwan Fals',
+        mood: 'Relax',
+        art: 'https://i.ytimg.com/vi/8N4v1c6x9pQ/hqdefault.jpg',
+        sourceType: 'youtube',
+        youtubeId: '8N4v1c6x9pQ',
+        lyricLine: 'Di ujung jalan sunyi...'
+      }
+    ];
 
-    /* =========================================================================
-3. UNIFIED DUAL-DRIVER PLAYER
-       ========================================================================= */
-    class SonoraPlayerEngine {
-      constructor(callbacks) {
-        this.cb = callbacks;
+    class MobileSoundEngine {
+      constructor(hooks) {
+        this.hooks = hooks;
         this.audio = new Audio();
         this.audio.preload = 'metadata';
         this.ytPlayer = null;
         this.ytReady = false;
-        this.ytPoll = null;
-        this.activeDriver = 'audio';
-        this.currentTrack = null;
-        this.isPlaying = false;
+        this.pendingYtId = null;
+        this.pendingYtAuto = false;
+        this.pollTimer = null;
+        this.driver = 'audio';
+        this.track = null;
+        this.playing = false;
         this.volume = 0.85;
-        this.muted = false;
 
-        this.bindHtmlAudioEvents();
-        this.initYouTubeApi();
+        this.bindAudio();
+        this.loadYtApi();
       }
 
-      bindHtmlAudioEvents() {
-        this.audio.addEventListener('loadedmetadata', () => {
-          if (this.activeDriver === 'audio') {
-            this.cb.onTimeUpdate(this.audio.currentTime, this.audio.duration || 0);
-          }
-        });
+      bindAudio() {
         this.audio.addEventListener('timeupdate', () => {
-          if (this.activeDriver === 'audio') {
-            this.cb.onTimeUpdate(this.audio.currentTime, this.audio.duration || 0);
+          if (this.driver === 'audio') {
+            this.hooks.onProgress(this.audio.currentTime || 0, this.audio.duration || 0);
           }
         });
         this.audio.addEventListener('play', () => {
-          if (this.activeDriver === 'audio') {
-            this.isPlaying = true;
-            this.cb.onStateChange(true);
+          if (this.driver === 'audio') {
+            this.playing = true;
+            this.hooks.onPlayState(true);
           }
         });
         this.audio.addEventListener('pause', () => {
-          if (this.activeDriver === 'audio') {
-            this.isPlaying = false;
-            this.cb.onStateChange(false);
+          if (this.driver === 'audio') {
+            this.playing = false;
+            this.hooks.onPlayState(false);
           }
         });
         this.audio.addEventListener('ended', () => {
-          if (this.activeDriver === 'audio') {
-            this.isPlaying = false;
-            this.cb.onStateChange(false);
-            this.cb.onEnded();
-          }
-        });
-        this.audio.addEventListener('error', () => {
-          if (this.activeDriver === 'audio' && this.currentTrack) {
-            this.isPlaying = false;
-            this.cb.onStateChange(false);
-            this.cb.onError('Berkas audio gagal dimuat.');
+          if (this.driver === 'audio') {
+            this.playing = false;
+            this.hooks.onPlayState(false);
+            this.hooks.onEnded();
           }
         });
       }
 
-      initYouTubeApi() {
+      loadYtApi() {
         window.onYouTubeIframeAPIReady = () => {
           this.ytPlayer = new YT.Player('ytPlayerMount', {
-            width: '280',
-            height: '205',
+            width: '100%',
+            height: '100%',
             playerVars: {
               autoplay: 0,
               controls: 1,
@@ -1578,1131 +1315,1049 @@
             events: {
               onReady: () => {
                 this.ytReady = true;
-                this.ytPlayer.setVolume(this.muted ? 0 : Math.round(this.volume * 100));
+                this.ytPlayer.setVolume(Math.round(this.volume * 100));
+                if (this.pendingYtId) {
+                  if (this.pendingYtAuto) this.ytPlayer.loadVideoById(this.pendingYtId);
+                  else this.ytPlayer.cueVideoById(this.pendingYtId);
+                  this.pendingYtId = null;
+                }
               },
-              onStateChange: (e) => {
-                if (this.activeDriver !== 'youtube') return;
-                if (e.data === YT.PlayerState.PLAYING) {
-                  this.isPlaying = true;
-                  this.cb.onStateChange(true);
-                  this.startYtPoll();
-                } else if (e.data === YT.PlayerState.PAUSED) {
-                  this.isPlaying = false;
-                  this.cb.onStateChange(false);
-                  this.stopYtPoll();
-                } else if (e.data === YT.PlayerState.ENDED) {
-                  this.isPlaying = false;
-                  this.cb.onStateChange(false);
-                  this.stopYtPoll();
-                  this.cb.onEnded();
+              onStateChange: (ev) => {
+                if (this.driver !== 'youtube') return;
+                if (ev.data === YT.PlayerState.PLAYING) {
+                  this.playing = true;
+                  this.hooks.onPlayState(true);
+                  this.startPoll();
+                } else if (ev.data === YT.PlayerState.PAUSED) {
+                  this.playing = false;
+                  this.hooks.onPlayState(false);
+                  this.stopPoll();
+                } else if (ev.data === YT.PlayerState.ENDED) {
+                  this.playing = false;
+                  this.hooks.onPlayState(false);
+                  this.stopPoll();
+                  this.hooks.onEnded();
                 }
               },
               onError: () => {
-                if (this.activeDriver === 'youtube') {
-                  this.isPlaying = false;
-                  this.cb.onStateChange(false);
-                  this.cb.onError('Video YouTube ini membatasi pemutaran embed. Melanjutkan ke lagu berikutnya...');
-                  setTimeout(() => this.cb.onEnded(), 1600);
+                if (this.driver === 'youtube') {
+                  this.playing = false;
+                  this.hooks.onPlayState(false);
+                  this.hooks.onError('Video YouTube ini membatasi embed. Pindah ke lagu berikutnya...');
+                  setTimeout(() => this.hooks.onEnded(), 1500);
                 }
               }
             }
           });
         };
 
-        if (!document.getElementById('yt-iframe-sdk')) {
-          const tag = document.createElement('script');
-          tag.id = 'yt-iframe-sdk';
-          tag.src = 'https://www.youtube.com/iframe_api';
-          document.head.appendChild(tag);
+        if (!document.getElementById('yt-sdk')) {
+          const s = document.createElement('script');
+          s.id = 'yt-sdk';
+          s.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(s);
         }
       }
 
-      startYtPoll() {
-        this.stopYtPoll();
-        this.ytPoll = setInterval(() => {
-          if (this.activeDriver === 'youtube' && this.ytPlayer && this.ytPlayer.getCurrentTime) {
-            const cur = this.ytPlayer.getCurrentTime() || 0;
-            const dur = this.ytPlayer.getDuration() || 0;
-            this.cb.onTimeUpdate(cur, dur);
+      startPoll() {
+        this.stopPoll();
+        this.pollTimer = setInterval(() => {
+          if (this.driver === 'youtube' && this.ytPlayer && this.ytPlayer.getCurrentTime) {
+            this.hooks.onProgress(this.ytPlayer.getCurrentTime() || 0, this.ytPlayer.getDuration() || 0);
           }
         }, 300);
       }
 
-      stopYtPoll() {
-        if (this.ytPoll) {
-          clearInterval(this.ytPoll);
-          this.ytPoll = null;
+      stopPoll() {
+        if (this.pollTimer) {
+          clearInterval(this.pollTimer);
+          this.pollTimer = null;
         }
       }
 
-      stopAllDrivers() {
+      playTrack(track, auto = true) {
         this.audio.pause();
-        this.stopYtPoll();
-        if (this.ytReady && this.ytPlayer && this.ytPlayer.stopVideo) {
-          try { this.ytPlayer.stopVideo(); } catch (e) {}
-        }
-      }
-
-      loadAndPlay(track, autoPlay = true) {
-        this.stopAllDrivers();
-        this.currentTrack = track || null;
-        const ytBox = document.getElementById('ytStageBox');
+        this.stopPoll();
+        this.track = track || null;
+        this.pendingYtId = null;
+        this.pendingYtAuto = auto;
 
         if (!track) {
-          ytBox.classList.remove('visible');
-          this.cb.onTimeUpdate(0, 0);
+          this.hooks.onProgress(0, 0);
           return;
         }
 
         if (track.sourceType === 'youtube') {
-          this.activeDriver = 'youtube';
-          ytBox.classList.add('visible');
-          this.cb.onTimeUpdate(0, 0);
-
+          this.driver = 'youtube';
+          this.hooks.onProgress(0, 0);
           if (this.ytReady && this.ytPlayer) {
-            if (autoPlay) this.ytPlayer.loadVideoById(track.youtubeId);
+            if (auto) this.ytPlayer.loadVideoById(track.youtubeId);
             else this.ytPlayer.cueVideoById(track.youtubeId);
           } else {
-            setTimeout(() => {
-              if (this.currentTrack && this.currentTrack.id === track.id && this.ytReady) {
-                this.ytPlayer.loadVideoById(track.youtubeId);
-              }
-            }, 900);
+            this.pendingYtId = track.youtubeId;
           }
         } else {
-          this.activeDriver = 'audio';
-          ytBox.classList.remove('visible');
+          this.driver = 'audio';
           this.audio.src = track.audioUrl || '';
-          this.audio.volume = this.muted ? 0 : this.volume;
+          this.audio.volume = this.volume;
           this.audio.currentTime = 0;
-
-          if (autoPlay && track.audioUrl) this.audio.play().catch(() => {});
+          if (auto && track.audioUrl) this.audio.play().catch(() => {});
         }
       }
 
-      togglePlay() {
-        if (!this.currentTrack) {
-          showToast('Tambahkan lagu lewat + Link YT, Pencarian, atau Impor Audio');
+      toggle() {
+        if (!this.track) {
+          showToast('Pilih lagu atau tambah link YouTube');
           return;
         }
-        if (this.activeDriver === 'youtube' && this.ytReady) {
-          if (this.isPlaying) this.ytPlayer.pauseVideo();
-          else this.ytPlayer.playVideo();
+        if (this.driver === 'youtube') {
+          if (this.ytReady && this.ytPlayer) {
+            if (this.playing) this.ytPlayer.pauseVideo();
+            else this.ytPlayer.playVideo();
+          } else {
+            this.pendingYtId = this.track.youtubeId;
+            this.pendingYtAuto = true;
+            openNowPlaying(true);
+            showToast('Menyiapkan pemutar YouTube...');
+          }
         } else {
           if (this.audio.paused) this.audio.play().catch(() => {});
           else this.audio.pause();
         }
       }
 
-      seek(ratio) {
-        if (!this.currentTrack) return;
-        const clamped = Math.max(0, Math.min(1, ratio));
-        if (this.activeDriver === 'youtube' && this.ytReady && this.ytPlayer.getDuration) {
-          const dur = this.ytPlayer.getDuration() || 0;
-          if (dur > 0) this.ytPlayer.seekTo(clamped * dur, true);
-        } else if (this.audio.duration && !isNaN(this.audio.duration)) {
-          this.audio.currentTime = clamped * this.audio.duration;
+      seekRatio(ratio) {
+        if (!this.track) return;
+        const r = Math.max(0, Math.min(1, ratio));
+        if (this.driver === 'youtube' && this.ytReady && this.ytPlayer.getDuration) {
+          const d = this.ytPlayer.getDuration() || 0;
+          if (d > 0) this.ytPlayer.seekTo(r * d, true);
+        } else if (this.audio.duration) {
+          this.audio.currentTime = r * this.audio.duration;
         }
       }
 
-      seekSeconds(sec) {
-        if (!this.currentTrack) return;
-        if (this.activeDriver === 'youtube' && this.ytReady) {
-          this.ytPlayer.seekTo(sec, true);
-        } else {
-          this.audio.currentTime = sec;
-        }
-      }
-
-      setVolume(val) {
-        this.volume = Math.max(0, Math.min(1, val));
-        this.audio.volume = this.muted ? 0 : this.volume;
+      setVolume(v) {
+        this.volume = Math.max(0, Math.min(1, v));
+        this.audio.volume = this.volume;
         if (this.ytReady && this.ytPlayer.setVolume) {
-          this.ytPlayer.setVolume(this.muted ? 0 : Math.round(this.volume * 100));
-        }
-      }
-
-      setMuted(m) {
-        this.muted = m;
-        this.audio.volume = this.muted ? 0 : this.volume;
-        if (this.ytReady && this.ytPlayer.setVolume) {
-          this.ytPlayer.setVolume(this.muted ? 0 : Math.round(this.volume * 100));
+          this.ytPlayer.setVolume(Math.round(this.volume * 100));
         }
       }
     }
 
-    /* =========================================================================
-4. STATE & PERSISTENCE
-       ========================================================================= */
-    const STORE_KEY = 'sonora_pwa_state_v4';
-    const savedData = (() => {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { return null; }
+    const STORAGE_KEY = 'sonora_mobile_v1';
+    const prevSaved = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
     })();
 
     const state = {
-      tracks: [...TRACK_DATA],
-      ytSearchResults: [],
-      ytSearching: false,
-      ytError: '',
-      currentTrackId: savedData?.currentTrackId || null,
-      page: 'home',
-      activePlaylistId: null,
+      tab: 'home',
+      searchMode: 'youtube',
       searchQuery: '',
-      favorites: savedData?.favorites || [],
-      playlists: savedData?.playlists || [],
-      history: savedData?.history || [],
-      shuffle: savedData?.shuffle || false,
-      repeat: savedData?.repeat || 'off',
-      theme: savedData?.theme || 'espresso',
-      syncedLyricsEnabled: savedData?.syncedLyricsEnabled !== false,
-      lyricsOpen: false,
-      queueOpen: false,
-      modalTargetTrackId: null
+      selectedMood: null,
+      collectionFilter: 'all',
+      collectionLayout: 'grid',
+      activePlaylistId: null,
+      tracks: [...(prevSaved?.customTracks || []), ...STARTER_TRACKS],
+      ytResults: [],
+      ytLoading: false,
+      ytError: '',
+      currentId: prevSaved?.currentId || STARTER_TRACKS[0].id,
+      favorites: prevSaved?.favorites || [],
+      history: prevSaved?.history || ['yt-demo-1', 'yt-demo-2', 'yt-demo-3'],
+      playCounts: prevSaved?.playCounts || { 'yt-demo-5': 12, 'yt-demo-1': 9, 'yt-demo-3': 7 },
+      playlists: prevSaved?.playlists || [],
+      shuffle: false,
+      repeat: 'off',
+      ytViewMode: 'video',
+      nowPlayingOpen: false,
+      modalTrackId: null
     };
 
-    function persistState() {
+    function saveState() {
       try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({
-          currentTrackId: state.currentTrackId,
+        const idsToKeep = new Set([
+          ...state.favorites,
+          ...state.history,
+          ...state.playlists.flatMap(p => p.trackIds || [])
+        ]);
+        const customTracks = [];
+        idsToKeep.forEach(id => {
+          const t = state.tracks.find(x => x.id === id) || state.ytResults.find(x => x.id === id);
+          if (t && !t.isLocal && !STARTER_TRACKS.some(s => s.id === t.id)) {
+            customTracks.push(t);
+          }
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentId: state.currentId,
           favorites: state.favorites,
+          history: state.history.slice(0, 20),
+          playCounts: state.playCounts,
           playlists: state.playlists,
-          history: state.history.slice(0, 25),
-          shuffle: state.shuffle,
-          repeat: state.repeat,
-          theme: state.theme,
-          syncedLyricsEnabled: state.syncedLyricsEnabled
+          customTracks
         }));
       } catch (e) {}
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toastBox');
+      const el = document.getElementById('toastBanner');
       el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(el._tid);
-      el._tid = setTimeout(() => el.classList.remove('show'), 2800);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function fmtTime(sec) {
+    function fmtClock(sec) {
       if (!sec || isNaN(sec) || sec < 0) return '0:00';
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${String(s).padStart(2, '0')}`;
     }
 
-    function getTrack(id) {
+    function getTrackById(id) {
       if (!id) return null;
-      return state.tracks.find(t => t.id === id) || state.ytSearchResults.find(t => t.id === id) || null;
+      return state.tracks.find(t => t.id === id) || state.ytResults.find(t => t.id === id) || null;
     }
 
-    /* =========================================================================
-5. YOUTUBE DATA API v3 LIVE MUSIC SEARCH
-       ========================================================================= */
-    async function searchYouTubeCatalog(query) {
-      const q = (query || state.searchQuery).trim();
-      if (!q) {
-        showToast('Ketik judul lagu atau nama penyanyi terlebih dahulu');
-        return;
+    function registerTrack(id) {
+      let t = state.tracks.find(x => x.id === id);
+      if (t) return t;
+      t = state.ytResults.find(x => x.id === id);
+      if (t) {
+        state.tracks.unshift(t);
+        return t;
       }
-
-      state.page = 'search';
-      if (!YOUTUBE_API_KEY) {
-        state.ytError = 'Pencarian otomatis YouTube belum dikonfigurasi. Gunakan tombol "+ Link YT" di pojok kanan atas untuk memutar tautan YouTube.';
-        renderPage();
-        return;
-      }
-
-      state.ytSearching = true;
-      state.ytError = '';
-      renderPage();
-
-      try {
-        const musicQuery = `${q} official audio`;
-        const endpoint = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=12&q=${encodeURIComponent(musicQuery)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
-        const res = await fetch(endpoint);
-        const data = await res.json();
-
-        if (!res.ok || data.error) {
-          throw new Error(data.error?.message || 'Gagal mengambil data dari YouTube.');
-        }
-
-        const parser = new DOMParser();
-        const decodeHtml = (str) => parser.parseFromString(str || '', 'text/html').body.textContent || str;
-
-        state.ytSearchResults = (data.items || []).map(item => ({
-          id: 'yt-' + item.id.videoId,
-          title: decodeHtml(item.snippet.title),
-          artist: decodeHtml(item.snippet.channelTitle),
-          album: 'YouTube Music Search',
-          genre: 'Musik',
-          art: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${item.id.videoId}/hqdefault.jpg`,
-          sourceType: 'youtube',
-          youtubeId: item.id.videoId,
-          desc: decodeHtml(item.snippet.description),
-          lyrics: []
-        }));
-
-        if (!state.ytSearchResults.length) {
-          state.ytError = `Tidak ada hasil lagu YouTube yang dapat di-embed untuk "${q}".`;
-        }
-      } catch (err) {
-        state.ytError = `Pencarian YouTube gagal: ${err.message}`;
-      } finally {
-        state.ytSearching = false;
-        renderPage();
-      }
+      return null;
     }
 
-    function playSearchedTrack(trackId) {
-      let trk = state.tracks.find(t => t.id === trackId);
-      if (!trk) {
-        trk = state.ytSearchResults.find(t => t.id === trackId);
-        if (trk) state.tracks.unshift(trk);
-      }
-      if (trk) startTrack(trk.id, true);
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h < 11) return 'Selamat pagi';
+      if (h < 15) return 'Selamat siang';
+      if (h < 18) return 'Selamat sore';
+      return 'Selamat malam';
     }
 
-    /* =========================================================================
-6. MEDIA SESSION API & PLAYBACK ACTIONS
-       ========================================================================= */
-    function updateMediaSession(track) {
-      if (!('mediaSession' in navigator) || !track) return;
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: track.title,
-        artist: track.artist,
-        album: track.album || 'SONORA Sound Journal',
-        artwork: [{ src: track.art || DEFAULT_COVER, sizes: '512x512', type: 'image/png' }]
-      });
-      navigator.mediaSession.setActionHandler('play', () => player.togglePlay());
-      navigator.mediaSession.setActionHandler('pause', () => player.togglePlay());
-      navigator.mediaSession.setActionHandler('previoustrack', () => playPrevious());
-      navigator.mediaSession.setActionHandler('nexttrack', () => playNext());
-    }
-
-    const player = new SonoraPlayerEngine({
-      onTimeUpdate: (cur, dur) => {
-        document.getElementById('timeElapsed').textContent = fmtTime(cur);
-        document.getElementById('timeDuration').textContent = fmtTime(dur);
+    const engine = new MobileSoundEngine({
+      onProgress: (cur, dur) => {
         const pct = dur > 0 ? (cur / dur) * 100 : 0;
-        document.getElementById('seekFill').style.width = `${pct}%`;
-        highlightActiveLyric(cur);
+        document.getElementById('npScrubberFill').style.width = `${pct}%`;
+        document.getElementById('npElapsed').textContent = fmtClock(cur);
+        const rem = dur > 0 ? Math.max(0, dur - cur) : 0;
+        document.getElementById('npRemaining').textContent = `-${fmtClock(rem)}`;
       },
-      onStateChange: (playing) => {
-        document.getElementById('svgPlay').style.display = playing ? 'none' : 'block';
-        document.getElementById('svgPause').style.display = playing ? 'block' : 'none';
-        if ('mediaSession' in navigator) {
-          navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
-        }
-        renderPage();
+      onPlayState: (isPlay) => {
+        document.getElementById('miniSvgPlay').style.display = isPlay ? 'none' : 'block';
+        document.getElementById('miniSvgPause').style.display = isPlay ? 'block' : 'none';
+        document.getElementById('npSvgPlay').style.display = isPlay ? 'none' : 'block';
+        document.getElementById('npSvgPause').style.display = isPlay ? 'block' : 'none';
+        renderView();
       },
       onEnded: () => {
         if (!state.tracks.length) return;
         if (state.repeat === 'one') {
-          player.seekSeconds(0);
-          player.togglePlay();
+          engine.seekRatio(0);
+          engine.toggle();
           return;
         }
-        const idx = state.tracks.findIndex(t => t.id === state.currentTrackId);
-        if (state.repeat === 'all' || state.shuffle || idx < state.tracks.length - 1) {
-          playNext();
-        }
+        nextTrack();
       },
       onError: (msg) => showToast(msg)
     });
 
-    function startTrack(trackId, autoPlay = true) {
-      const trk = getTrack(trackId);
+    function selectAndPlay(trackId, auto = true, openFull = false) {
+      const trk = registerTrack(trackId) || getTrackById(trackId);
       if (!trk) return;
-      state.currentTrackId = trk.id;
-      state.history = [trk.id, ...state.history.filter(id => id !== trk.id)].slice(0, 25);
-      persistState();
+      state.currentId = trk.id;
+      state.history = [trk.id, ...state.history.filter(x => x !== trk.id)].slice(0, 20);
+      state.playCounts[trk.id] = (state.playCounts[trk.id] || 0) + 1;
+      saveState();
 
-      player.loadAndPlay(trk, autoPlay);
-      syncPlayerHeader(trk);
-      updateMediaSession(trk);
-      renderLyricsDrawer();
-      renderQueueDrawer();
-      renderPage();
+      engine.playTrack(trk, auto);
+      syncPlayerChrome();
+      if (openFull) openNowPlaying(true);
+      renderView();
     }
 
-    function playNext() {
-      const list = state.tracks;
-      if (!list.length) return;
-      if (state.shuffle && list.length > 1) {
-        const pool = list.filter(t => t.id !== state.currentTrackId);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        startTrack(pick.id, true);
+    function nextTrack() {
+      if (!state.tracks.length) return;
+      if (state.shuffle && state.tracks.length > 1) {
+        const pool = state.tracks.filter(t => t.id !== state.currentId);
+        selectAndPlay(pool[Math.floor(Math.random() * pool.length)].id, true, false);
         return;
       }
-      const idx = list.findIndex(t => t.id === state.currentTrackId);
-      const nextIdx = idx >= 0 ? (idx + 1) % list.length : 0;
-      startTrack(list[nextIdx].id, true);
+      const idx = state.tracks.findIndex(t => t.id === state.currentId);
+      selectAndPlay(state.tracks[(idx + 1) % state.tracks.length].id, true, false);
     }
 
-    function playPrevious() {
-      const list = state.tracks;
-      if (!list.length) return;
-      const idx = list.findIndex(t => t.id === state.currentTrackId);
-      const prevIdx = idx >= 0 ? (idx - 1 + list.length) % list.length : 0;
-      startTrack(list[prevIdx].id, true);
+    function prevTrack() {
+      if (!state.tracks.length) return;
+      const idx = state.tracks.findIndex(t => t.id === state.currentId);
+      selectAndPlay(state.tracks[(idx - 1 + state.tracks.length) % state.tracks.length].id, true, false);
     }
 
-    function toggleFavorite(trackId) {
-      let trk = state.tracks.find(t => t.id === trackId);
-      if (!trk) {
-        trk = state.ytSearchResults.find(t => t.id === trackId);
-        if (trk) state.tracks.unshift(trk);
-      }
-
-      const exists = state.favorites.includes(trackId);
-      if (exists) {
-        state.favorites = state.favorites.filter(id => id !== trackId);
+    function toggleFav(trackId) {
+      registerTrack(trackId);
+      if (state.favorites.includes(trackId)) {
+        state.favorites = state.favorites.filter(x => x !== trackId);
         showToast('Dihapus dari Favorit');
       } else {
         state.favorites.push(trackId);
-        showToast('Disimpan ke Favorit');
+        showToast('Ditambahkan ke Lagu yang Disukai');
       }
-      persistState();
-      syncPlayerHeader(getTrack(state.currentTrackId));
-      renderPage();
+      saveState();
+      syncPlayerChrome();
+      renderView();
     }
 
-    function syncPlayerHeader(trk) {
-      const coverEl = document.getElementById('playerCoverImg');
-      coverEl.src = trk?.art || DEFAULT_COVER;
-      coverEl.onerror = () => { coverEl.src = DEFAULT_COVER; };
+    function applyYouTubeMode(mode) {
+      state.ytViewMode = mode;
+      const trk = getTrackById(state.currentId);
+      const stage = document.getElementById('mediaStageBox');
+      const avWrap = document.getElementById('avToggleWrap');
 
-      document.getElementById('playerTitleText').textContent = trk ? trk.title : 'Belum ada lagu';
-      document.getElementById('playerArtistText').textContent = trk ? trk.artist : 'SONORA';
+      const isYt = trk && trk.sourceType === 'youtube';
+      avWrap.style.display = isYt ? 'flex' : 'none';
 
-      const isFav = trk ? state.favorites.includes(trk.id) : false;
-      const favBtn = document.getElementById('btnPlayerFav');
-      favBtn.classList.toggle('liked', isFav);
-      favBtn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+      document.getElementById('btnModeAudio').classList.toggle('active', mode === 'audio');
+      document.getElementById('btnModeVideo').classList.toggle('active', mode === 'video');
 
-      document.getElementById('btnShuffle').classList.toggle('active', state.shuffle);
-      const repBtn = document.getElementById('btnRepeat');
-      repBtn.classList.toggle('active', state.repeat !== 'off');
-      repBtn.title = `Repeat: ${state.repeat.toUpperCase()}`;
-    }
-
-    /* =========================================================================
-7. LYRICS & QUEUE DRAWERS
-       ========================================================================= */
-    function renderLyricsDrawer() {
-      const trk = getTrack(state.currentTrackId);
-      document.getElementById('lyricsDrawerTitle').textContent = trk ? `${trk.title} — ${trk.artist}` : '—';
-      const body = document.getElementById('lyricsDrawerBody');
-
-      if (!trk || !trk.lyrics || !trk.lyrics.length) {
-        body.innerHTML = `<p style="color: var(--text-muted); font-size: 13.5px; padding: 18px 0;">Lirik belum tersedia</p>`;
+      if (!isYt) {
+        stage.classList.remove('yt-audio-mode');
+        stage.classList.add('show-audio-card');
         return;
       }
 
-      body.innerHTML = trk.lyrics.map((line, i) => `
-        <div class="lyric-row" data-lidx="${i}" onclick="player.seekSeconds(${line.time})">${line.text}</div>
-      `).join('');
-    }
-
-    function highlightActiveLyric(currentSec) {
-      if (!state.syncedLyricsEnabled) return;
-      const trk = getTrack(state.currentTrackId);
-      if (!trk || !trk.lyrics || !trk.lyrics.length) return;
-
-      let activeIdx = 0;
-      for (let i = 0; i < trk.lyrics.length; i++) {
-        if (currentSec >= trk.lyrics[i].time) activeIdx = i;
-      }
-
-      document.querySelectorAll('#lyricsDrawerBody .lyric-row').forEach(row => {
-        const isAct = Number(row.dataset.lidx) === activeIdx;
-        row.classList.toggle('active', isAct);
-        if (isAct && state.lyricsOpen && player.isPlaying) {
-          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    }
-
-    function renderQueueDrawer() {
-      const body = document.getElementById('queueDrawerBody');
-      if (!state.tracks.length) {
-        body.innerHTML = `<p style="color: var(--text-muted); font-size: 13px; padding: 14px 0;">Antrean masih kosong.</p>`;
-        return;
-      }
-
-      body.innerHTML = state.tracks.map((t, idx) => {
-        const isCur = t.id === state.currentTrackId;
-        return `
-          <div class="track-item ${isCur ? 'active' : ''}" style="margin-bottom: 6px;">
-            <span class="track-idx">${isCur ? 'NOW' : idx + 1}</span>
-            <img src="${t.art}" alt="${t.title}" class="track-thumb" style="width:34px; height:34px;" onerror="this.src='${DEFAULT_COVER}'" />
-            <div class="track-info" onclick="startTrack('${t.id}', true)">
-              <div class="track-title" style="font-size:12.5px;">${t.title}</div>
-              <div class="track-artist" style="font-size:11px;">${t.artist}</div>
-            </div>
-            <div class="track-btns">
-              <button class="icon-sm-btn" onclick="moveQueueItem(${idx}, -1)" title="Naik">↑</button>
-              <button class="icon-sm-btn" onclick="moveQueueItem(${idx}, 1)" title="Turun">↓</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function moveQueueItem(index, dir) {
-      const target = index + dir;
-      if (target < 0 || target >= state.tracks.length) return;
-      const tmp = state.tracks[index];
-      state.tracks[index] = state.tracks[target];
-      state.tracks[target] = tmp;
-      renderQueueDrawer();
-      renderPage();
-    }
-
-    /* =========================================================================
-8. PAGE VIEWS
-       ========================================================================= */
-    function renderTrackItemHtml(t, idx, playlistId = null, isSearchResult = false) {
-      const isCur = t.id === state.currentTrackId;
-      const isFav = state.favorites.includes(t.id);
-      const badge = t.sourceType === 'youtube' ? 'YT' : (t.isLocal ? 'LOKAL' : 'AUDIO');
-      const clickHandler = isSearchResult ? `playSearchedTrack('${t.id}')` : `startTrack('${t.id}', true)`;
-
-      return `
-        <div class="track-item ${isCur ? 'active' : ''}">
-          <span class="track-idx">${isCur && player.isPlaying ? '▶' : String(idx + 1).padStart(2, '0')}</span>
-          <img src="${t.art}" alt="${t.title}" class="track-thumb" onerror="this.src='${DEFAULT_COVER}'" />
-          <div class="track-info" onclick="${clickHandler}">
-            <div class="track-title">${t.title}</div>
-            <div class="track-artist">${t.artist}</div>
-          </div>
-          <span class="source-pill">${badge}</span>
-          <div class="track-btns">
-            <button class="icon-sm-btn ${isFav ? 'liked' : ''}" onclick="toggleFavorite('${t.id}')" title="Favorit">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
-            </button>
-            <button class="icon-sm-btn" onclick="openPlaylistModal('${t.id}')" title="Tambah ke Playlist">+</button>
-            ${playlistId ? `<button class="icon-sm-btn" onclick="removeFromPlaylist('${playlistId}', '${t.id}')" title="Hapus">×</button>` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderHome() {
-      const recentTracks = state.history.map(id => getTrack(id)).filter(Boolean).slice(0, 6);
-
-      if (!state.tracks.length) {
-        return `
-          <div class="welcome-row">
-            <h1 class="page-title">Selamat Mendengarkan</h1>
-            <span class="kicker-tag">SONORA STUDIO</span>
-          </div>
-
-          <section class="featured-banner">
-            <div class="featured-left">
-              <img src="${DEFAULT_COVER}" alt="SONORA" class="featured-art" />
-              <div>
-                <span class="featured-badge">SIAP DIPAKAI</span>
-                <h2 class="featured-title">Mulai Putar Musik Kamu</h2>
-                <div class="featured-sub">YouTube Link & Audio Lokal</div>
-                <p class="featured-desc">Tambahkan lagu dari tautan YouTube, cari lagu lewat kolom pencarian atas, atau impor berkas audio lokal dari perangkat kamu.</p>
-              </div>
-            </div>
-            <div class="featured-btns">
-              <button class="btn-accent" onclick="document.getElementById('ytModal').classList.add('open')">+ Link YouTube</button>
-              <button class="btn-ghost" onclick="document.getElementById('localAudioPicker').click()">Impor Audio</button>
-            </div>
-          </section>
-
-          ${recentTracks.length ? `
-            <div class="sec-head">
-              <div>
-                <h2 class="sec-title">Baru Saja Diputar</h2>
-                <p class="sec-sub">Riwayat pemutaran sebelumnya</p>
-              </div>
-              <button class="sec-link" onclick="navigate('recent')">Lihat Riwayat</button>
-            </div>
-            <div class="recent-grid">
-              ${recentTracks.map(t => `
-                <div class="recent-tile" onclick="startTrack('${t.id}', true)">
-                  <img src="${t.art}" alt="${t.title}" class="recent-thumb" onerror="this.src='${DEFAULT_COVER}'" />
-                  <div class="recent-meta">
-                    <div class="recent-name">${t.title}</div>
-                    <div class="recent-info">${t.artist}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        `;
-      }
-
-      const feat = state.tracks[0];
-      const isFeatFav = state.favorites.includes(feat.id);
-
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">Selamat Mendengarkan</h1>
-          <span class="kicker-tag">KOLEKSI & STREAM</span>
-        </div>
-
-        <section class="featured-banner">
-          <div class="featured-left">
-            <img src="${feat.art}" alt="${feat.title}" class="featured-art" onerror="this.src='${DEFAULT_COVER}'" />
-            <div>
-              <span class="featured-badge">TREK TERBARU</span>
-              <h2 class="featured-title">${feat.title}</h2>
-              <div class="featured-sub">${feat.artist} · ${feat.genre}</div>
-              <p class="featured-desc">${feat.desc || ''}</p>
-            </div>
-          </div>
-          <div class="featured-btns">
-            <button class="btn-accent" onclick="startTrack('${feat.id}', true)">▶ Putar</button>
-            <button class="btn-ghost" onclick="toggleFavorite('${feat.id}')">${isFeatFav ? '♥ Tersimpan' : '♡ Favorit'}</button>
-          </div>
-        </section>
-
-        ${recentTracks.length ? `
-          <div class="sec-head">
-            <div>
-              <h2 class="sec-title">Baru Saja Diputar</h2>
-              <p class="sec-sub">Akses cepat ke pemutaran terakhir</p>
-            </div>
-            <button class="sec-link" onclick="navigate('recent')">Lihat Riwayat</button>
-          </div>
-
-          <div class="recent-grid">
-            ${recentTracks.map(t => `
-              <div class="recent-tile" onclick="startTrack('${t.id}', true)">
-                <img src="${t.art}" alt="${t.title}" class="recent-thumb" onerror="this.src='${DEFAULT_COVER}'" />
-                <div class="recent-meta">
-                  <div class="recent-name">${t.title}</div>
-                  <div class="recent-info">${t.artist}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
-
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">Semua Trek & Stream</h2>
-            <p class="sec-sub">Klik judul untuk langsung memutar</p>
-          </div>
-        </div>
-
-        <div class="track-list-grid">
-          ${state.tracks.map((t, i) => renderTrackItemHtml(t, i)).join('')}
-        </div>
-      `;
-    }
-
-    function renderDiscover() {
-      if (!state.tracks.length) {
-        return `
-          <div class="welcome-row">
-            <h1 class="page-title">Temukan Musik</h1>
-            <span class="kicker-tag">KATALOG</span>
-          </div>
-          <p style="color: var(--text-muted);">Belum ada trek di sesi ini. Gunakan kolom pencarian atas, tombol + Link YT, atau impor file audio.</p>
-        `;
-      }
-
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">Temukan Musik</h1>
-          <span class="kicker-tag">DAFTAR TREK</span>
-        </div>
-        <div class="album-grid">
-          ${state.tracks.map(t => `
-            <article class="album-card" onclick="startTrack('${t.id}', true)">
-              <div class="album-art-wrap">
-                <img src="${t.art}" alt="${t.title}" onerror="this.src='${DEFAULT_COVER}'" />
-                <div class="hover-play-fab">▶</div>
-              </div>
-              <div class="card-title">${t.title}</div>
-              <div class="card-sub">${t.artist} · ${t.genre}</div>
-            </article>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderSearch() {
-      const q = state.searchQuery.trim().toLowerCase();
-      const localMatches = q
-        ? state.tracks.filter(t =>
-            t.title.toLowerCase().includes(q) ||
-            t.artist.toLowerCase().includes(q) ||
-            (t.genre || '').toLowerCase().includes(q)
-          )
-        : state.tracks;
-
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">${q ? `Hasil untuk "${state.searchQuery}"` : 'Pencarian Lagu & YouTube'}</h1>
-          <button class="btn-accent" onclick="searchYouTubeCatalog()">Cari di YouTube</button>
-        </div>
-
-        ${state.ytSearching ? `<p style="color: var(--accent); margin-bottom: 18px;">Mencari lagu di YouTube...</p>` : ''}
-        ${state.ytError ? `
-          <div style="background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <span style="font-size: 13px; color: var(--text-secondary);">${state.ytError}</span>
-            <button class="btn-ghost" onclick="document.getElementById('ytModal').classList.add('open')">Tempel Link YT</button>
-          </div>
-        ` : ''}
-
-        ${state.ytSearchResults.length ? `
-          <div class="sec-head">
-            <div>
-              <h2 class="sec-title">Hasil Musik YouTube</h2>
-              <p class="sec-sub">${state.ytSearchResults.length} trek musik siap diputar</p>
-            </div>
-          </div>
-          <div class="track-list-single" style="margin-bottom: 32px;">
-            ${state.ytSearchResults.map((t, i) => renderTrackItemHtml(t, i, null, true)).join('')}
-          </div>
-        ` : ''}
-
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">Daftar Putar Sesi Ini</h2>
-            <p class="sec-sub">${localMatches.length} trek ditemukan</p>
-          </div>
-        </div>
-        <div class="track-list-single">
-          ${localMatches.length
-            ? localMatches.map((t, i) => renderTrackItemHtml(t, i)).join('')
-            : `<p style="color: var(--text-muted);">Belum ada trek yang cocok di sesi ini.</p>`}
-        </div>
-      `;
-    }
-
-    function renderLibrary() {
-      const favTracks = state.favorites.map(id => getTrack(id)).filter(Boolean);
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">Perpustakaan Anda</h1>
-          <span class="kicker-tag">${favTracks.length} LAGU TERSIMPAN</span>
-        </div>
-        <div class="track-list-single">
-          ${favTracks.length
-            ? favTracks.map((t, i) => renderTrackItemHtml(t, i)).join('')
-            : `<p style="color: var(--text-muted);">Belum ada lagu favorit yang disimpan.</p>`}
-        </div>
-      `;
-    }
-
-    function renderRecent() {
-      const recTracks = state.history.map(id => getTrack(id)).filter(Boolean);
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">Baru Saja Diputar</h1>
-          <span class="kicker-tag">RIWAYAT SESI</span>
-        </div>
-        <div class="track-list-single">
-          ${recTracks.length
-            ? recTracks.map((t, i) => renderTrackItemHtml(t, i)).join('')
-            : `<p style="color: var(--text-muted);">Belum ada riwayat pemutaran.</p>`}
-        </div>
-      `;
-    }
-
-    function renderPlaylistPage() {
-      const pl = state.playlists.find(p => p.id === state.activePlaylistId);
-      if (!pl) return renderHome();
-      const list = pl.trackIds.map(id => getTrack(id)).filter(Boolean);
-
-      return `
-        <div class="welcome-row">
-          <div>
-            <span class="kicker-tag">DAFTAR PUTAR PRIBADI</span>
-            <h1 class="page-title">${pl.name}</h1>
-          </div>
-          <div style="display:flex; gap:10px;">
-            ${list.length ? `<button class="btn-accent" onclick="startTrack('${list[0].id}', true)">▶ Putar Semua</button>` : ''}
-            <button class="btn-ghost" style="color: var(--danger);" onclick="deletePlaylist('${pl.id}')">Hapus Playlist</button>
-          </div>
-        </div>
-        <div class="track-list-single">
-          ${list.length
-            ? list.map((t, i) => renderTrackItemHtml(t, i, pl.id)).join('')
-            : `<p style="color: var(--text-muted);">Playlist ini masih kosong. Tambahkan lagu lewat tombol + di sebelah judul lagu.</p>`}
-        </div>
-      `;
-    }
-
-    function renderSettings() {
-      return `
-        <div class="welcome-row">
-          <h1 class="page-title">Pengaturan</h1>
-          <span class="kicker-tag">PREFERENSI & LIBRARY</span>
-        </div>
-
-        <div class="settings-grid">
-          <div class="setting-card">
-            <div class="kicker-tag" style="margin-bottom: 6px;">TAMPILAN</div>
-            <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px;">Tema Ruang Dengar</h3>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Pilih nuansa gelap Espresso atau terang Warm Ivory.</p>
-            <div style="display:flex; gap:10px;">
-              <button class="btn-ghost" onclick="applyTheme('espresso')">Espresso Gelap</button>
-              <button class="btn-ghost" onclick="applyTheme('ivory')">Warm Ivory</button>
-            </div>
-          </div>
-
-          <div class="setting-card">
-            <div class="kicker-tag" style="margin-bottom: 6px;">PREFERENSI LIRIK</div>
-            <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px;">Lirik yang Disinkronkan</h3>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Sorot otomatis baris lirik sesuai waktu pemutaran lagu.</p>
-            <button class="btn-accent" onclick="toggleSyncedLyricsSetting()">
-              ${state.syncedLyricsEnabled ? 'Aktif (Klik untuk Nonaktifkan)' : 'Nonaktif (Klik untuk Aktifkan)'}
-            </button>
-          </div>
-
-          <div class="setting-card">
-            <div class="kicker-tag" style="margin-bottom: 6px;">LIBRARY & PWA</div>
-            <h3 style="font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px;">Audio Lokal & Aplikasi</h3>
-            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Impor MP3/WAV dari perangkat atau pasang SONORA ke layar utama.</p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn-accent" onclick="document.getElementById('localAudioPicker').click()">Impor File Audio</button>
-              <button class="btn-ghost" onclick="triggerPwaInstall()">Install App</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSidebarPlaylists() {
-      const ul = document.getElementById('sidebarPlList');
-      if (!state.playlists.length) {
-        ul.innerHTML = `<li style="padding: 6px 12px; font-size: 12px; color: var(--text-muted);">Belum ada daftar putar</li>`;
-        return;
-      }
-      ul.innerHTML = state.playlists.map(pl => `
-        <li>
-          <button class="pl-item-btn ${state.page === 'playlist' && state.activePlaylistId === pl.id ? 'active' : ''}" onclick="openPlaylist('${pl.id}')">
-            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${pl.name}</span>
-            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">${pl.trackIds.length}</span>
-          </button>
-        </li>
-      `).join('');
-    }
-
-    function renderPage() {
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.page === state.page);
-      });
-      renderSidebarPlaylists();
-
-      const container = document.getElementById('pageContent');
-      if (state.page === 'home') container.innerHTML = renderHome();
-      else if (state.page === 'discover') container.innerHTML = renderDiscover();
-      else if (state.page === 'search') container.innerHTML = renderSearch();
-      else if (state.page === 'library') container.innerHTML = renderLibrary();
-      else if (state.page === 'recent') container.innerHTML = renderRecent();
-      else if (state.page === 'playlist') container.innerHTML = renderPlaylistPage();
-      else if (state.page === 'settings') container.innerHTML = renderSettings();
-    }
-
-    /* =========================================================================
-9. NAVIGATION, PLAYLISTS, YOUTUBE INPUT & SETTINGS HANDLERS
-       ========================================================================= */
-    function navigate(page) {
-      state.page = page;
-      if (page !== 'playlist') state.activePlaylistId = null;
-      document.getElementById('sidebar').classList.remove('open');
-      renderPage();
-    }
-
-    function openPlaylist(plId) {
-      state.page = 'playlist';
-      state.activePlaylistId = plId;
-      document.getElementById('sidebar').classList.remove('open');
-      renderPage();
-    }
-
-    function openPlaylistModal(trackId = null) {
-      if (trackId && !state.tracks.find(t => t.id === trackId)) {
-        const fromSearch = state.ytSearchResults.find(t => t.id === trackId);
-        if (fromSearch) state.tracks.unshift(fromSearch);
-      }
-
-      state.modalTargetTrackId = trackId;
-      document.getElementById('plModalTitle').textContent = trackId ? 'Simpan ke Daftar Putar' : 'Buat Daftar Putar Baru';
-      const listEl = document.getElementById('plModalList');
-
-      if (trackId) {
-        listEl.style.display = 'block';
-        listEl.innerHTML = state.playlists.length
-          ? state.playlists.map(pl => {
-              const added = pl.trackIds.includes(trackId);
-              return `
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 4px; border-bottom:1px solid var(--border-subtle); cursor:pointer;" onclick="toggleTrackInPl('${pl.id}', '${trackId}')">
-                  <span>${pl.name}</span>
-                  <span style="font-family:var(--font-mono); font-size:11px; color:${added ? 'var(--accent)' : 'var(--text-muted)'};">${added ? 'TERSIMPAN' : '+ TAMBAH'}</span>
-                </div>
-              `;
-            }).join('')
-          : `<p style="color: var(--text-muted); font-size: 12.5px; padding: 6px 0;">Buat daftar putar baru di bawah ini.</p>`;
+      if (mode === 'audio') {
+        stage.classList.add('yt-audio-mode');
+        stage.classList.add('show-audio-card');
       } else {
-        listEl.style.display = 'none';
+        stage.classList.remove('yt-audio-mode');
+        stage.classList.remove('show-audio-card');
       }
-
-      document.getElementById('plModal').classList.add('open');
     }
 
-    function toggleTrackInPl(plId, trackId) {
+    function syncPlayerChrome() {
+      const trk = getTrackById(state.currentId);
+      const art = trk?.art || COVER_DEFAULT;
+      const title = trk?.title || 'Belum ada lagu';
+      const artist = trk?.artist || 'SONORA';
+      const isFav = trk ? state.favorites.includes(trk.id) : false;
+
+      document.getElementById('miniArt').src = art;
+      document.getElementById('miniArt').onerror = function () { this.src = COVER_DEFAULT; };
+      document.getElementById('miniTitle').textContent = title;
+      document.getElementById('miniArtist').textContent = artist;
+
+      const miniFav = document.getElementById('btnMiniFav');
+      miniFav.classList.toggle('liked', isFav);
+      miniFav.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+
+      document.getElementById('npTitle').textContent = title;
+      document.getElementById('npArtist').textContent = artist;
+      document.getElementById('npContextTitle').textContent = trk?.sourceType === 'youtube' ? 'YouTube Mix' : 'SONORA Mix';
+      document.getElementById('npAudioCover').src = art;
+      document.getElementById('npAudioCover').onerror = function () { this.src = COVER_DEFAULT; };
+      document.getElementById('npLyricSnippet').innerHTML = trk?.lyricLine
+        ? `<strong>${trk.lyricLine}</strong>`
+        : 'Beralih antara mode Audio & Video di atas';
+
+      const npFav = document.getElementById('btnNpFav');
+      npFav.classList.toggle('liked', isFav);
+      npFav.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+
+      document.getElementById('btnNpShuffle').style.color = state.shuffle ? 'var(--accent)' : '';
+      document.getElementById('btnNpRepeat').style.color = state.repeat !== 'off' ? 'var(--accent)' : '';
+
+      applyYouTubeMode(state.ytViewMode);
+    }
+
+    function openNowPlaying(open) {
+      state.nowPlayingOpen = open;
+      document.getElementById('nowPlayingScreen').classList.toggle('open', open);
+      syncPlayerChrome();
+    }
+
+    async function runYouTubeSearch(customQ) {
+      const q = (customQ ?? document.getElementById('mobileSearchInput')?.value ?? state.searchQuery).trim();
+      state.searchQuery = q;
+      if (!q) {
+        showToast('Ketik judul lagu atau artis');
+        return;
+      }
+      if (!YOUTUBE_API_KEY) {
+        state.ytError = 'API Key YouTube belum diisi. Gunakan tombol + Link YT.';
+        renderView();
+        return;
+      }
+      state.ytLoading = true;
+      state.ytError = '';
+      renderView();
+
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=12&q=${encodeURIComponent(q + ' lagu')}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const r = await fetch(url);
+        const j = await r.json();
+        if (!r.ok || j.error) throw new Error(j.error?.message || 'Gagal mencari');
+
+        const parser = new DOMParser();
+        const dec = (s) => parser.parseFromString(s || '', 'text/html').body.textContent || s;
+
+        state.ytResults = (j.items || []).map(it => ({
+          id: 'yt-' + it.id.videoId,
+          title: dec(it.snippet.title),
+          artist: dec(it.snippet.channelTitle),
+          art: it.snippet.thumbnails?.high?.url || `https://i.ytimg.com/vi/${it.id.videoId}/hqdefault.jpg`,
+          sourceType: 'youtube',
+          youtubeId: it.id.videoId,
+          lyricLine: dec(it.snippet.channelTitle)
+        }));
+      } catch (e) {
+        state.ytError = `Pencarian gagal: ${e.message}`;
+      } finally {
+        state.ytLoading = false;
+        renderView();
+      }
+    }
+
+    function renderPlaylistModalItems(trackId) {
+      const box = document.getElementById('plModalItems');
+      if (!trackId) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = state.playlists.length
+        ? state.playlists.map(pl => {
+            const exists = (pl.trackIds || []).includes(trackId);
+            return `
+              <div onclick="toggleInPlaylist('${pl.id}', '${trackId}')" style="display:flex; justify-content:space-between; align-items:center; padding:10px 4px; border-bottom:1px solid var(--border-hairline); cursor:pointer;">
+                <span style="font-size:13.5px; font-weight:600;">${pl.name}</span>
+                <span style="font-size:11.5px; font-weight:700; color:${exists ? 'var(--accent)' : 'var(--text-muted)'};">${exists ? 'TERSIMPAN' : '+ SIMPAN'}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:12.5px; color:var(--text-muted); padding:6px 0;">Belum ada playlist. Buat baru di bawah:</div>`;
+    }
+
+    function openPlaylistSheet(trackId = null) {
+      if (trackId) registerTrack(trackId);
+      state.modalTrackId = trackId;
+      document.getElementById('plModalTitle').textContent = trackId ? 'Simpan ke Playlist' : 'Playlist Baru';
+      renderPlaylistModalItems(trackId);
+      document.getElementById('playlistModal').classList.add('open');
+    }
+
+    function toggleInPlaylist(plId, trackId) {
       const pl = state.playlists.find(p => p.id === plId);
       if (!pl) return;
-      if (pl.trackIds.includes(trackId)) {
-        pl.trackIds = pl.trackIds.filter(id => id !== trackId);
+      registerTrack(trackId);
+      if (!Array.isArray(pl.trackIds)) pl.trackIds = [];
+      const idx = pl.trackIds.indexOf(trackId);
+      if (idx >= 0) {
+        pl.trackIds.splice(idx, 1);
+        showToast(`Dihapus dari "${pl.name}"`);
       } else {
         pl.trackIds.push(trackId);
+        showToast(`Tersimpan ke "${pl.name}"`);
       }
-      persistState();
-      openPlaylistModal(trackId);
-      renderPage();
+      saveState();
+      renderPlaylistModalItems(trackId);
+      renderView();
     }
 
-    function removeFromPlaylist(plId, trackId) {
-      const pl = state.playlists.find(p => p.id === plId);
-      if (!pl) return;
-      pl.trackIds = pl.trackIds.filter(id => id !== trackId);
-      persistState();
-      renderPage();
+    function renderHomeView() {
+      const quickTiles = state.tracks.slice(0, 6);
+      const moodFiltered = state.selectedMood
+        ? state.tracks.filter(t => (t.mood || '').toLowerCase() === state.selectedMood.toLowerCase())
+        : state.tracks;
+
+      const continueCards = [
+        { title: 'Raim Laode', sub: '4 lagu', art: state.tracks[2]?.art || COVER_DEFAULT, id: state.tracks[2]?.id || state.currentId },
+        { title: 'Noah', sub: '5 lagu', art: state.tracks[4]?.art || COVER_DEFAULT, id: state.tracks[4]?.id || state.currentId },
+        { title: 'Di Ujung Jalan', sub: 'Campuran', art: state.tracks[5]?.art || COVER_DEFAULT, id: state.tracks[5]?.id || state.currentId }
+      ];
+
+      const suggestionsList = state.selectedMood ? moodFiltered : state.tracks;
+
+      return `
+        <div class="greeting-header">
+          <h1 class="greeting-title">${getGreeting()}</h1>
+        </div>
+
+        <div class="quick-2col-grid">
+          ${quickTiles.map(t => {
+            const active = t.id === state.currentId && engine.playing;
+            return `
+              <button class="quick-2col-tile ${active ? 'playing' : ''}" onclick="selectAndPlay('${t.id}', true, false)">
+                <img src="${t.art}" alt="${t.title}" class="quick-2col-art" onerror="this.src='${COVER_DEFAULT}'" />
+                <span class="quick-2col-label">${t.title}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="mood-row">
+          ${MOOD_FILTERS.map(m => `
+            <button class="mood-pill ${state.selectedMood === m ? 'active' : ''}" onclick="toggleMood('${m}')">${m}</button>
+          `).join('')}
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-heading">Lanjutkan</h2>
+          ${state.selectedMood ? `<button class="sec-meta-link" onclick="toggleMood(null)">Reset (${state.selectedMood})</button>` : ''}
+        </div>
+
+        <div class="h-scroll-row">
+          ${continueCards.map(c => `
+            <button class="portrait-card" onclick="selectAndPlay('${c.id}', true, false)">
+              <img src="${c.art}" alt="${c.title}" class="portrait-art" onerror="this.src='${COVER_DEFAULT}'" />
+              <div class="portrait-body">
+                <div class="portrait-title">${c.title}</div>
+                <div class="portrait-sub">${c.sub}</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="sec-header">
+          <h2 class="sec-heading">${state.selectedMood ? `Saran Musik · ${state.selectedMood}` : 'Saran Musik'}</h2>
+          <button class="sec-meta-link" onclick="switchTab('search')">Cari di YouTube</button>
+        </div>
+
+        <div class="ranked-list">
+          ${suggestionsList.map((t, idx) => renderTrackRow(t, idx + 1, false)).join('')}
+        </div>
+      `;
     }
 
-    function deletePlaylist(plId) {
+    function renderTrackRow(t, rankNum, isYtResult) {
+      const isCur = t.id === state.currentId;
+      const isFav = state.favorites.includes(t.id);
+      const playAction = isYtResult
+        ? `selectAndPlay('${t.id}', true, true)`
+        : `selectAndPlay('${t.id}', true, false)`;
+
+      return `
+        <div class="ranked-item ${isCur ? 'active' : ''}">
+          <span class="rank-num">${rankNum}</span>
+          <img src="${t.art}" alt="${t.title}" class="ranked-thumb" onclick="${playAction}" onerror="this.src='${COVER_DEFAULT}'" />
+          <div class="ranked-info" onclick="${playAction}">
+            <div class="ranked-title">${t.title}</div>
+            <div class="ranked-artist">${t.artist}</div>
+          </div>
+          <div class="row-mini-btns">
+            <button class="mini-icon-btn ${isFav ? 'liked' : ''}" onclick="toggleFav('${t.id}')" title="Favorit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
+            </button>
+            <button class="mini-icon-btn" onclick="openPlaylistSheet('${t.id}')" title="Simpan ke Playlist">+</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearchView() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const localList = state.tracks.filter(t => !t.isLocal);
+      const deviceList = state.tracks.filter(t => t.isLocal);
+
+      const filteredLocal = q
+        ? localList.filter(t => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q))
+        : localList;
+
+      const filteredDevice = q
+        ? deviceList.filter(t => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q))
+        : deviceList;
+
+      const topPlayed = [...localList]
+        .sort((a, b) => (state.playCounts[b.id] || 0) - (state.playCounts[a.id] || 0))
+        .slice(0, 6);
+
+      const recentList = state.history.map(id => getTrackById(id)).filter(Boolean);
+
+      return `
+        <div class="search-top-bar">
+          <button class="mini-icon-btn" onclick="switchTab('home')" title="Kembali">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted); flex-shrink:0;"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <input type="text" id="mobileSearchInput" value="${state.searchQuery}" placeholder="Cari lagu, album, artis..." />
+          <button class="chip-action-btn" onclick="runYouTubeSearch()">Cari</button>
+        </div>
+
+        <div class="segment-switch">
+          <button class="segment-btn ${state.searchMode === 'youtube' ? 'active' : ''}" onclick="setSearchMode('youtube')">YouTube</button>
+          <button class="segment-btn ${state.searchMode === 'device' ? 'active' : ''}" onclick="setSearchMode('device')">Perangkat</button>
+        </div>
+
+        ${state.searchMode === 'youtube' ? `
+          ${state.ytLoading ? `<div style="font-size:12.5px; color:var(--accent); margin-bottom:14px;">Mencari di YouTube...</div>` : ''}
+          ${state.ytError ? `<div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">${state.ytError}</div>` : ''}
+
+          ${state.ytResults.length ? `
+            <div class="sec-header"><h2 class="sec-heading">Hasil YouTube</h2></div>
+            <div class="ranked-list">
+              ${state.ytResults.map((t, i) => renderTrackRow(t, i + 1, true)).join('')}
+            </div>
+          ` : ''}
+
+          <div class="sec-header"><h2 class="sec-heading">Terakhir diputar</h2></div>
+          <div class="h-scroll-row">
+            ${(recentList.length ? recentList : filteredLocal).map(t => `
+              <button class="square-card" onclick="selectAndPlay('${t.id}', true, true)">
+                <img src="${t.art}" alt="${t.title}" class="square-art" onerror="this.src='${COVER_DEFAULT}'" />
+                <div class="square-title">${t.title}</div>
+                <div class="square-sub">${t.artist}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="sec-header"><h2 class="sec-heading">Paling sering diputar</h2></div>
+          <div class="ranked-list">
+            ${filteredLocal.length
+              ? (q ? filteredLocal : topPlayed).map((t, idx) => renderTrackRow(t, idx + 1, false)).join('')
+              : `<div style="font-size:12.5px; color:var(--text-muted);">Lagu tidak ditemukan.</div>`}
+          </div>
+        ` : `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 class="sec-heading">Audio di Perangkat</h2>
+            <button class="chip-action-btn primary" onclick="document.getElementById('audioFileInput').click()">+ Pilih File</button>
+          </div>
+          <div class="ranked-list">
+            ${filteredDevice.length
+              ? filteredDevice.map((t, idx) => renderTrackRow(t, idx + 1, false)).join('')
+              : `<div style="font-size:13px; color:var(--text-muted); padding:16px 0;">Belum ada file MP3/audio yang dipilih dari HP kamu.</div>`}
+          </div>
+        `}
+      `;
+    }
+
+    function renderLibraryView() {
+      const favTracks = state.favorites.map(id => getTrackById(id)).filter(Boolean);
+      const artistsMap = new Map();
+      state.tracks.forEach(t => {
+        if (t.artist && !artistsMap.has(t.artist)) {
+          artistsMap.set(t.artist, {
+            id: 'art-' + encodeURIComponent(t.artist),
+            kind: 'artist',
+            pinned: false,
+            title: t.artist,
+            sub: 'Artis',
+            art: t.art || COVER_DEFAULT,
+            trackId: t.id
+          });
+        }
+      });
+
+      const userPlaylists = state.playlists.map((pl, idx) => {
+        const thumbs = (pl.trackIds || [])
+          .map(id => getTrackById(id)?.art)
+          .filter(Boolean)
+          .slice(0, 4);
+        return {
+          id: pl.id,
+          kind: 'playlist',
+          pinned: idx === 0,
+          title: pl.name,
+          sub: `Playlist · ${(pl.trackIds || []).length} lagu`,
+          thumbs,
+          plId: pl.id,
+          firstTrackId: (pl.trackIds || [])[0] || null
+        };
+      });
+
+      const albumsList = [
+        {
+          id: 'alb-1',
+          kind: 'album',
+          pinned: false,
+          title: 'Lagu Terpopuler',
+          sub: `Album · ${state.tracks.length} lagu`,
+          art: state.tracks[0]?.art || COVER_DEFAULT,
+          trackId: state.tracks[0]?.id
+        },
+        {
+          id: 'alb-2',
+          kind: 'album',
+          pinned: false,
+          title: 'Pilihan Malam',
+          sub: 'Album · Mix',
+          art: state.tracks[3]?.art || COVER_DEFAULT,
+          trackId: state.tracks[3]?.id
+        }
+      ];
+
+      const likedCard = {
+        id: 'liked-card',
+        kind: 'playlist',
+        pinned: true,
+        isLikedCard: true,
+        title: 'Lagu yang Disukai',
+        sub: `Playlist · ${favTracks.length} lagu`
+      };
+
+      let items = [];
+      if (state.collectionFilter === 'all') {
+        items = [likedCard, ...userPlaylists, ...albumsList, ...Array.from(artistsMap.values())];
+      } else if (state.collectionFilter === 'playlist') {
+        items = [likedCard, ...userPlaylists];
+      } else if (state.collectionFilter === 'album') {
+        items = albumsList;
+      } else if (state.collectionFilter === 'artist') {
+        items = Array.from(artistsMap.values());
+      }
+
+      const activePl = state.playlists.find(p => p.id === state.activePlaylistId);
+
+      const renderCard3Col = (it) => {
+        if (it.isLikedCard) {
+          return `
+            <button class="col-3-card" onclick="playLikedCollection()">
+              <div class="col-3-art-wrap">
+                <div class="liked-gradient-box">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.8-9.5-9.4C1 7.6 3.4 4.5 6.8 4.5c2 0 3.7 1 5.2 2.7 1.5-1.7 3.2-2.7 5.2-2.7 3.4 0 5.8 3.1 4.3 6.6-2 4.6-9.5 9.4-9.5 9.4z"/></svg>
+                </div>
+              </div>
+              <div class="col-3-title">${it.title}</div>
+              <div class="col-3-sub"><span class="pin-dot-icon">📌</span><span>${it.sub}</span></div>
+            </button>
+          `;
+        }
+
+        if (it.kind === 'artist') {
+          return `
+            <button class="col-3-card" onclick="selectAndPlay('${it.trackId}', true, false)">
+              <div class="col-3-art-wrap is-artist">
+                <img src="${it.art}" alt="${it.title}" class="col-3-art" onerror="this.src='${COVER_DEFAULT}'" />
+              </div>
+              <div class="col-3-title">${it.title}</div>
+              <div class="col-3-sub">${it.sub}</div>
+            </button>
+          `;
+        }
+
+        const hasCollage = Array.isArray(it.thumbs) && it.thumbs.length >= 2;
+        const clickFn = it.plId
+          ? `selectPlaylistView('${it.plId}')`
+          : `selectAndPlay('${it.trackId}', true, false)`;
+
+        return `
+          <button class="col-3-card" onclick="${clickFn}">
+            <div class="col-3-art-wrap">
+              ${hasCollage
+                ? `<div class="collage-2x2">${[0, 1, 2, 3].map(idx => `<img src="${it.thumbs[idx] || COVER_DEFAULT}" alt="" onerror="this.src='${COVER_DEFAULT}'" />`).join('')}</div>`
+                : `<img src="${it.art || it.thumbs?.[0] || COVER_DEFAULT}" alt="${it.title}" class="col-3-art" onerror="this.src='${COVER_DEFAULT}'" />`}
+            </div>
+            <div class="col-3-title">${it.title}</div>
+            <div class="col-3-sub">${it.pinned ? '<span class="pin-dot-icon">📌</span>' : ''}<span>${it.sub}</span></div>
+          </button>
+        `;
+      };
+
+      return `
+        <div class="greeting-header">
+          <div class="library-top-left">
+            <span class="user-avatar-dot">S</span>
+            <h1 class="greeting-title">Koleksi Kamu</h1>
+          </div>
+          <div class="library-top-actions">
+            <button class="mini-icon-btn" onclick="switchTab('search')" title="Cari di Koleksi">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+            </button>
+            <button class="mini-icon-btn" onclick="openPlaylistSheet(null)" title="Buat Playlist">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mood-row">
+          <button class="mood-pill ${state.collectionFilter === 'playlist' ? 'active' : ''}" onclick="setCollectionFilter('playlist')">Playlist</button>
+          <button class="mood-pill ${state.collectionFilter === 'album' ? 'active' : ''}" onclick="setCollectionFilter('album')">Album</button>
+          <button class="mood-pill ${state.collectionFilter === 'artist' ? 'active' : ''}" onclick="setCollectionFilter('artist')">Artis</button>
+          ${state.collectionFilter !== 'all' ? `<button class="mood-pill" onclick="setCollectionFilter('all')">Semua</button>` : ''}
+        </div>
+
+        <div class="sort-bar-row">
+          <button class="sort-trigger-btn" onclick="showToast('Urutan: Terakhir ditambahkan')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 9 12 4 17 9"/><polyline points="7 15 12 20 17 15"/></svg>
+            <span>Terakhir</span>
+          </button>
+          <button class="mini-icon-btn" onclick="toggleCollectionLayout()" title="Ubah Tampilan">
+            ${state.collectionLayout === 'grid'
+              ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`
+              : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`}
+          </button>
+        </div>
+
+        ${state.collectionLayout === 'grid'
+          ? `<div class="col-3-grid">${items.map(renderCard3Col).join('')}</div>`
+          : `<div class="ranked-list">${items.map((it, idx) => `
+              <div class="ranked-item" onclick="${it.isLikedCard ? 'playLikedCollection()' : (it.plId ? `selectPlaylistView('${it.plId}')` : `selectAndPlay('${it.trackId}', true, false)`)}">
+                <span class="rank-num">${idx + 1}</span>
+                <img src="${it.art || it.thumbs?.[0] || COVER_DEFAULT}" alt="" class="ranked-thumb" onerror="this.src='${COVER_DEFAULT}'" />
+                <div class="ranked-info">
+                  <div class="ranked-title">${it.title}</div>
+                  <div class="ranked-artist">${it.sub}</div>
+                </div>
+              </div>
+            `).join('')}</div>`}
+
+        ${activePl ? `
+          <div class="sec-header">
+            <h2 class="sec-heading">${activePl.name}</h2>
+            <button class="sec-meta-link" onclick="deletePlaylistById('${activePl.id}')">Hapus</button>
+          </div>
+          <div class="ranked-list">
+            ${(activePl.trackIds || []).map(id => getTrackById(id)).filter(Boolean).map((t, i) => renderTrackRow(t, i + 1, false)).join('') || `<div style="font-size:12.5px; color:var(--text-muted);">Playlist kosong. Tekan + di lagu manapun untuk menambah.</div>`}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderProfileView() {
+      return `
+        <div class="greeting-header">
+          <div class="library-top-left">
+            <span class="user-avatar-dot">S</span>
+            <h1 class="greeting-title">Kamu</h1>
+          </div>
+        </div>
+        <div style="cursor:default; background:var(--fire-grad); border:1px solid rgba(255,145,70,0.16); border-radius:14px; padding:13px 16px; margin-bottom:14px;">
+          <div style="font-size:15px; font-weight:700;">SONORA Mobile</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">${state.tracks.length} trek · ${state.favorites.length} disukai · ${state.playlists.length} playlist</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="quick-2col-tile" style="padding:14px;" onclick="document.getElementById('ytLinkModal').classList.add('open')">
+            <span class="quick-2col-label" style="font-size:13.5px;">Tambah Link YouTube</span>
+          </button>
+          <button class="quick-2col-tile" style="padding:14px;" onclick="document.getElementById('audioFileInput').click()">
+            <span class="quick-2col-label" style="font-size:13.5px;">Impor Audio dari HP</span>
+          </button>
+          <button class="quick-2col-tile" style="padding:14px;" onclick="openNowPlaying(true)">
+            <span class="quick-2col-label" style="font-size:13.5px;">Buka Layar Now Playing (Audio / Video)</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const host = document.getElementById('mainScroll');
+      if (state.tab === 'home') host.innerHTML = renderHomeView();
+      else if (state.tab === 'search') host.innerHTML = renderSearchView();
+      else if (state.tab === 'library') host.innerHTML = renderLibraryView();
+      else if (state.tab === 'profile') host.innerHTML = renderProfileView();
+
+      const sInp = document.getElementById('mobileSearchInput');
+      if (sInp) {
+        sInp.addEventListener('input', (e) => { state.searchQuery = e.target.value; });
+        sInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') runYouTubeSearch(); });
+      }
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.bnav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.getElementById('mainScroll').scrollTop = 0;
+      renderView();
+    }
+
+    function setSearchMode(mode) {
+      state.searchMode = mode;
+      renderView();
+    }
+
+    function setCollectionFilter(filterName) {
+      state.collectionFilter = state.collectionFilter === filterName ? 'all' : filterName;
+      renderView();
+    }
+
+    function toggleCollectionLayout() {
+      state.collectionLayout = state.collectionLayout === 'grid' ? 'list' : 'grid';
+      renderView();
+    }
+
+    function playLikedCollection() {
+      if (state.favorites.length) {
+        selectAndPlay(state.favorites[0], true, false);
+      } else {
+        showToast('Ketuk ikon hati pada lagu untuk menambah ke Lagu yang Disukai');
+      }
+    }
+
+    function toggleMood(mood) {
+      state.selectedMood = state.selectedMood === mood ? null : mood;
+      renderView();
+    }
+
+    function selectPlaylistView(plId) {
+      state.activePlaylistId = state.activePlaylistId === plId ? null : plId;
+      renderView();
+    }
+
+    function deletePlaylistById(plId) {
       state.playlists = state.playlists.filter(p => p.id !== plId);
-      persistState();
+      if (state.activePlaylistId === plId) state.activePlaylistId = null;
+      saveState();
       showToast('Playlist dihapus');
-      navigate('home');
+      renderView();
     }
 
-    function extractYouTubeId(input) {
-      const clean = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-      const match = clean.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : null;
+    function parseYtId(val) {
+      const s = (val || '').trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
     }
 
-    function applyTheme(mode) {
-      state.theme = mode;
-      document.body.classList.toggle('theme-ivory', mode === 'ivory');
-      persistState();
-      showToast(`Tema diubah ke ${mode === 'ivory' ? 'Warm Ivory' : 'Espresso Gelap'}`);
-    }
-
-    function toggleSyncedLyricsSetting() {
-      state.syncedLyricsEnabled = !state.syncedLyricsEnabled;
-      persistState();
-      renderPage();
-    }
-
-    async function triggerPwaInstall() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const res = await deferredInstallPrompt.userChoice;
-        if (res.outcome === 'accepted') showToast('SONORA sedang dipasang...');
-        deferredInstallPrompt = null;
-      } else {
-        showToast('Buka menu browser lalu pilih "Install App" atau "Tambahkan ke Layar Utama"');
-      }
-    }
-
-    /* =========================================================================
-10. EVENT LISTENERS & INITIALIZATION
-       ========================================================================= */
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => navigate(btn.dataset.page));
+    document.querySelectorAll('.bnav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById('btnMobileMenu').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('btnOpenNowPlaying').addEventListener('click', () => openNowPlaying(true));
+    document.getElementById('btnCloseNowPlaying').addEventListener('click', () => openNowPlaying(false));
+    document.getElementById('btnMiniPlay').addEventListener('click', (e) => { e.stopPropagation(); engine.toggle(); });
+    document.getElementById('btnNpPlay').addEventListener('click', () => engine.toggle());
+    document.getElementById('btnMiniNext').addEventListener('click', (e) => { e.stopPropagation(); nextTrack(); });
+    document.getElementById('btnNpNext').addEventListener('click', nextTrack);
+    document.getElementById('btnNpPrev').addEventListener('click', prevTrack);
+
+    document.getElementById('btnMiniFav').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.currentId) toggleFav(state.currentId);
+    });
+    document.getElementById('btnNpFav').addEventListener('click', () => {
+      if (state.currentId) toggleFav(state.currentId);
     });
 
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      if (state.page !== 'search') state.page = 'search';
-      renderPage();
+    document.getElementById('btnNpAddPlaylist').addEventListener('click', () => {
+      if (state.currentId) openPlaylistSheet(state.currentId);
     });
 
-    document.getElementById('searchInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') searchYouTubeCatalog();
-    });
+    document.getElementById('btnModeAudio').addEventListener('click', () => applyYouTubeMode('audio'));
+    document.getElementById('btnModeVideo').addEventListener('click', () => applyYouTubeMode('video'));
 
-    document.getElementById('btnSearchYoutube').addEventListener('click', () => searchYouTubeCatalog());
-
-    document.getElementById('btnPlayPause').addEventListener('click', () => player.togglePlay());
-    document.getElementById('btnNext').addEventListener('click', playNext);
-    document.getElementById('btnPrev').addEventListener('click', playPrevious);
-
-    document.getElementById('btnShuffle').addEventListener('click', () => {
+    document.getElementById('btnNpShuffle').addEventListener('click', () => {
       state.shuffle = !state.shuffle;
-      persistState();
-      syncPlayerHeader(getTrack(state.currentTrackId));
-      showToast(state.shuffle ? 'Mode Acak aktif' : 'Mode Acak mati');
+      syncPlayerChrome();
+      showToast(state.shuffle ? 'Acak aktif' : 'Acak mati');
     });
 
-    document.getElementById('btnRepeat').addEventListener('click', () => {
-      const order = ['off', 'all', 'one'];
-      state.repeat = order[(order.indexOf(state.repeat) + 1) % order.length];
-      persistState();
-      syncPlayerHeader(getTrack(state.currentTrackId));
-      showToast(`Repeat: ${state.repeat.toUpperCase()}`);
+    document.getElementById('btnNpRepeat').addEventListener('click', () => {
+      const seq = ['off', 'all', 'one'];
+      state.repeat = seq[(seq.indexOf(state.repeat) + 1) % seq.length];
+      syncPlayerChrome();
+      showToast(`Ulangi: ${state.repeat.toUpperCase()}`);
     });
 
-    document.getElementById('btnPlayerFav').addEventListener('click', () => {
-      if (state.currentTrackId) toggleFavorite(state.currentTrackId);
-    });
-
-    document.getElementById('seekBar').addEventListener('click', (e) => {
+    document.getElementById('npScrubber').addEventListener('click', (e) => {
       const rect = e.currentTarget.getBoundingClientRect();
-      player.seek((e.clientX - rect.left) / rect.width);
+      engine.seekRatio((e.clientX - rect.left) / rect.width);
     });
 
-    document.getElementById('volRange').addEventListener('input', (e) => {
-      const v = parseFloat(e.target.value);
-      player.setMuted(v === 0);
-      player.setVolume(v);
+    document.getElementById('npVolSlider').addEventListener('input', (e) => {
+      engine.setVolume(parseFloat(e.target.value));
     });
 
-    document.getElementById('btnMute').addEventListener('click', () => {
-      player.setMuted(!player.muted);
-      document.getElementById('volRange').value = player.muted ? 0 : player.volume;
+    document.getElementById('btnNpQueue').addEventListener('click', () => {
+      openNowPlaying(false);
+      switchTab('search');
     });
 
-    document.getElementById('btnToggleLyrics').addEventListener('click', () => {
-      state.lyricsOpen = !state.lyricsOpen;
-      if (state.lyricsOpen) state.queueOpen = false;
-      document.getElementById('lyricsDrawer').classList.toggle('open', state.lyricsOpen);
-      document.getElementById('queueDrawer').classList.remove('open');
-      document.getElementById('btnToggleLyrics').classList.toggle('active', state.lyricsOpen);
-      document.getElementById('btnToggleQueue').classList.remove('active');
+    document.getElementById('btnNpShare').addEventListener('click', () => {
+      const trk = getTrackById(state.currentId);
+      const txt = trk ? `${trk.title} - ${trk.artist}` : 'SONORA';
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast(`Disalin: ${txt}`);
     });
 
-    document.getElementById('btnCloseLyrics').addEventListener('click', () => {
-      state.lyricsOpen = false;
-      document.getElementById('lyricsDrawer').classList.remove('open');
-      document.getElementById('btnToggleLyrics').classList.remove('active');
+    document.getElementById('btnNpSleep').addEventListener('click', () => {
+      showToast('Sleep timer 30 menit diaktifkan');
+      setTimeout(() => {
+        if (engine.playing) engine.toggle();
+      }, 30 * 60 * 1000);
     });
 
-    document.getElementById('btnToggleQueue').addEventListener('click', () => {
-      state.queueOpen = !state.queueOpen;
-      if (state.queueOpen) state.lyricsOpen = false;
-      document.getElementById('queueDrawer').classList.toggle('open', state.queueOpen);
-      document.getElementById('lyricsDrawer').classList.remove('open');
-      document.getElementById('btnToggleQueue').classList.toggle('active', state.queueOpen);
-      document.getElementById('btnToggleLyrics').classList.remove('active');
-    });
-
-    document.getElementById('btnCloseQueue').addEventListener('click', () => {
-      state.queueOpen = false;
-      document.getElementById('queueDrawer').classList.remove('open');
-      document.getElementById('btnToggleQueue').classList.remove('active');
-    });
-
-    document.getElementById('btnFullscreen').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    });
-
-    document.getElementById('btnOpenNewPl').addEventListener('click', () => openPlaylistModal(null));
     document.getElementById('btnClosePlModal').addEventListener('click', () => {
-      document.getElementById('plModal').classList.remove('open');
+      document.getElementById('playlistModal').classList.remove('open');
     });
 
-    document.getElementById('btnCreatePl').addEventListener('click', () => {
-      const inp = document.getElementById('newPlInput');
+    document.getElementById('btnSaveNewPl').addEventListener('click', () => {
+      const inp = document.getElementById('newPlNameInput');
       const name = inp.value.trim();
       if (!name) return;
-      const newPl = {
+      if (state.modalTrackId) registerTrack(state.modalTrackId);
+      const pl = {
         id: 'pl-' + Date.now(),
         name,
-        trackIds: state.modalTargetTrackId ? [state.modalTargetTrackId] : []
+        trackIds: state.modalTrackId ? [state.modalTrackId] : []
       };
-      state.playlists.push(newPl);
+      state.playlists.push(pl);
+      state.activePlaylistId = pl.id;
       inp.value = '';
-      persistState();
-      document.getElementById('plModal').classList.remove('open');
-      openPlaylist(newPl.id);
+      saveState();
+      document.getElementById('playlistModal').classList.remove('open');
       showToast(`Playlist "${name}" dibuat`);
+      switchTab('library');
     });
 
-    document.getElementById('btnOpenYtModal').addEventListener('click', () => {
-      document.getElementById('ytModal').classList.add('open');
+    document.getElementById('btnCancelYtLink').addEventListener('click', () => {
+      document.getElementById('ytLinkModal').classList.remove('open');
     });
-    document.getElementById('btnCloseYtModal').addEventListener('click', () => {
-      document.getElementById('ytModal').classList.remove('open');
-    });
-    document.getElementById('btnConfirmYt').addEventListener('click', () => {
-      const rawUrl = document.getElementById('ytUrlInput').value;
-      const vidId = extractYouTubeId(rawUrl);
-      if (!vidId) {
-        showToast('Tautan atau ID YouTube tidak valid');
+
+    document.getElementById('btnPlayYtLink').addEventListener('click', () => {
+      const vid = parseYtId(document.getElementById('ytLinkInput').value);
+      if (!vid) {
+        showToast('Link atau ID YouTube tidak valid');
         return;
       }
-      const title = document.getElementById('ytTitleInput').value.trim() || `YouTube Stream (${vidId})`;
-      const artist = document.getElementById('ytArtistInput').value.trim() || 'YouTube Embedded';
-      const ytTrack = {
+      const title = document.getElementById('ytCustomTitle').value.trim() || `YouTube (${vid})`;
+      const artist = document.getElementById('ytCustomArtist').value.trim() || 'YouTube Stream';
+      const item = {
         id: 'yt-' + Date.now(),
         title,
         artist,
-        album: 'YouTube Stream',
-        genre: 'Stream',
-        art: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
+        mood: 'Feel good',
+        art: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
         sourceType: 'youtube',
-        youtubeId: vidId,
-        desc: 'Diputar melalui YouTube IFrame Player API.',
-        lyrics: []
+        youtubeId: vid,
+        lyricLine: artist
       };
-      state.tracks.unshift(ytTrack);
-      document.getElementById('ytUrlInput').value = '';
-      document.getElementById('ytTitleInput').value = '';
-      document.getElementById('ytArtistInput').value = '';
-      document.getElementById('ytModal').classList.remove('open');
-      startTrack(ytTrack.id, true);
+      state.tracks.unshift(item);
+      document.getElementById('ytLinkInput').value = '';
+      document.getElementById('ytCustomTitle').value = '';
+      document.getElementById('ytCustomArtist').value = '';
+      document.getElementById('ytLinkModal').classList.remove('open');
+      selectAndPlay(item.id, true, true);
     });
 
-    document.getElementById('localAudioPicker').addEventListener('change', (e) => {
+    document.getElementById('audioFileInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      files.forEach((file, i) => {
-        const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
+      files.forEach((f, idx) => {
         const trk = {
-          id: 'loc-' + Date.now() + '-' + i,
-          title: cleanTitle,
-          artist: 'Audio Lokal',
-          album: 'Perangkat Anda',
-          genre: 'Lokal',
-          art: DEFAULT_COVER,
+          id: 'loc-' + Date.now() + '-' + idx,
+          title: f.name.replace(/\.[^/.]+$/, ''),
+          artist: 'Perangkat',
+          mood: 'Relax',
+          art: COVER_DEFAULT,
           sourceType: 'audio',
           isLocal: true,
-          audioUrl: URL.createObjectURL(file),
-          desc: 'File audio lokal dari perangkat.',
-          lyrics: []
+          audioUrl: URL.createObjectURL(f),
+          lyricLine: 'Audio dari perangkat'
         };
         state.tracks.unshift(trk);
-        if (i === 0) startTrack(trk.id, true);
+        if (idx === 0) selectAndPlay(trk.id, true, false);
       });
-      showToast(`${files.length} file audio ditambahkan`);
+      showToast(`${files.length} audio ditambahkan`);
       e.target.value = '';
     });
 
-    document.getElementById('btnInstallPwa').addEventListener('click', triggerPwaInstall);
-
-    // Boot Application
-    if (state.theme === 'ivory') document.body.classList.add('theme-ivory');
-    const bootTrack = getTrack(state.currentTrackId);
-    player.loadAndPlay(bootTrack, false);
-    syncPlayerHeader(bootTrack);
-    updateMediaSession(bootTrack);
-    renderLyricsDrawer();
-    renderQueueDrawer();
-    renderPage();
+    const initialTrack = getTrackById(state.currentId);
+    engine.playTrack(initialTrack, false);
+    syncPlayerChrome();
+    renderView();
   </script>
 </body>
 </html>
