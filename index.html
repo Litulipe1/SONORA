@@ -236,6 +236,7 @@
       flex-direction: column;
       overflow-y: auto;
       position: relative;
+      min-width: 0;
     }
 
     .topbar {
@@ -257,6 +258,7 @@
       gap: 12px;
       flex: 1;
       max-width: 520px;
+      min-width: 0;
     }
 
     .mobile-toggle {
@@ -265,6 +267,7 @@
       border-radius: 8px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
 
     .search-pill {
@@ -272,6 +275,7 @@
       align-items: center;
       gap: 10px;
       width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 99px;
@@ -283,6 +287,7 @@
 
     .search-pill input {
       width: 100%;
+      min-width: 0;
       font-size: 13px;
       color: var(--text-primary);
     }
@@ -295,12 +300,14 @@
       color: var(--accent);
       white-space: nowrap;
       padding: 2px 6px;
+      flex-shrink: 0;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-top-action {
@@ -314,6 +321,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
+      white-space: nowrap;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -412,6 +420,7 @@
       font-weight: 600;
       line-height: 1.15;
       margin-bottom: 4px;
+      word-break: break-word;
     }
 
     .featured-sub {
@@ -492,6 +501,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--accent);
+      white-space: nowrap;
     }
 
     /* Recently Played 3-Col Strip */
@@ -648,6 +658,7 @@
       background-color: var(--bg-surface);
       border: 1px solid transparent;
       transition: background-color 0.14s ease, border-color 0.14s ease;
+      min-width: 0;
     }
 
     .track-item:hover {
@@ -935,8 +946,8 @@
       right: 22px;
       bottom: calc(var(--player-h) + 12px);
       width: 380px;
-      max-width: calc(100vw - 28px);
-      max-height: 440px;
+      max-width: calc(100vw - 24px);
+      max-height: 360px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
@@ -981,6 +992,7 @@
       left: 22px;
       bottom: calc(var(--player-h) + 12px);
       width: 280px;
+      max-width: calc(100vw - 24px);
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
@@ -1006,8 +1018,15 @@
 
     .yt-frame-holder {
       width: 280px;
+      max-width: 100%;
       height: 205px;
       background-color: #000;
+    }
+
+    .yt-frame-holder iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* Modals & Settings */
@@ -1068,6 +1087,8 @@
       padding: 8px 18px;
       border-radius: 99px;
       font-size: 12.5px;
+      max-width: calc(100vw - 28px);
+      text-align: center;
       z-index: 140;
       opacity: 0;
       pointer-events: none;
@@ -1086,7 +1107,7 @@
     }
 
     @media (max-width: 768px) {
-      :root { --player-h: 96px; }
+      :root { --player-h: 102px; }
       .app-shell { grid-template-columns: 1fr; }
       .sidebar {
         position: fixed;
@@ -1094,28 +1115,75 @@
         bottom: var(--player-h);
         left: 0;
         width: 256px;
+        max-width: 82vw;
         transform: translateX(-100%);
         transition: transform 0.2s ease;
       }
       .sidebar.open { transform: translateX(0); }
       .mobile-toggle { display: inline-flex; }
-      .topbar { padding: 12px 16px; }
-      .page-body { padding: 20px 16px 56px; }
-      .recent-grid { grid-template-columns: 1fr; }
-      .featured-left { flex-direction: column; align-items: flex-start; }
-      .featured-art { width: 108px; height: 108px; }
+      .topbar {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .topbar-left {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .btn-top-action {
+        padding: 6px 12px;
+        font-size: 11.5px;
+      }
+      .page-body { padding: 18px 14px 68px; }
+      .page-title { font-size: 26px; }
+      .featured-banner {
+        padding: 16px;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .featured-title { font-size: 22px; }
+      .recent-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+      .featured-left { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .featured-art { width: 104px; height: 104px; }
+      .track-item { padding: 8px 10px; gap: 8px; }
+      .track-idx { width: 18px; font-size: 10.5px; }
+      .track-thumb { width: 38px; height: 38px; }
+      .drawer-panel {
+        right: 12px;
+        left: 12px;
+        bottom: calc(var(--player-h) + 10px);
+        width: auto;
+        max-height: 250px;
+      }
+      .yt-stage-box {
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--player-h) + 10px);
+        width: auto;
+        max-width: calc(100vw - 24px);
+      }
+      .yt-frame-holder {
+        width: 100%;
+        height: 175px;
+      }
       .music-player {
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto;
-        padding: 8px 14px;
-        gap: 6px 10px;
+        padding: 8px 12px;
+        gap: 6px 8px;
       }
-      .player-left { grid-column: 1; grid-row: 1; }
+      .player-left { grid-column: 1; grid-row: 1; gap: 10px; }
+      .player-meta { max-width: none; flex: 1; }
       .player-art { width: 42px; height: 42px; }
       .player-right { grid-column: 2; grid-row: 1; }
       .vol-group, #btnFullscreen { display: none; }
-      .player-center { grid-column: 1 / -1; grid-row: 2; }
-      .transport-row { gap: 14px; }
+      .player-center { grid-column: 1 / -1; grid-row: 2; gap: 4px; }
+      .transport-row { gap: 12px; }
     }
   </style>
 </head>
@@ -1360,7 +1428,7 @@
     const YOUTUBE_API_KEY = 'AIzaSyDvegLDnaBgmBNZ5JyVCVxOjj7Yk1be7T8';
 
     /* =========================================================================
-       1. PWA MANIFEST & SERVICE WORKER BOOTSTRAP
+1. PWA MANIFEST & SERVICE WORKER BOOTSTRAP
        ========================================================================= */
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -1416,7 +1484,7 @@
     });
 
     /* =========================================================================
-       2. DEFAULT COVER GENERATOR
+2. DEFAULT COVER GENERATOR
        ========================================================================= */
     function makeDefaultCover(bg, accent, label, sub) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
@@ -1436,7 +1504,7 @@
     const TRACK_DATA = [];
 
     /* =========================================================================
-       3. UNIFIED DUAL-DRIVER PLAYER
+3. UNIFIED DUAL-DRIVER PLAYER
        ========================================================================= */
     class SonoraPlayerEngine {
       constructor(callbacks) {
@@ -1664,7 +1732,7 @@
     }
 
     /* =========================================================================
-       4. STATE & PERSISTENCE
+4. STATE & PERSISTENCE
        ========================================================================= */
     const STORE_KEY = 'sonora_pwa_state_v4';
     const savedData = (() => {
@@ -1728,7 +1796,7 @@
     }
 
     /* =========================================================================
-       5. YOUTUBE DATA API v3 LIVE SEARCH
+5. YOUTUBE DATA API v3 LIVE MUSIC SEARCH
        ========================================================================= */
     async function searchYouTubeCatalog(query) {
       const q = (query || state.searchQuery).trim();
@@ -1749,7 +1817,8 @@
       renderPage();
 
       try {
-        const endpoint = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=12&q=${encodeURIComponent(q)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
+        const musicQuery = `${q} official audio`;
+        const endpoint = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=12&q=${encodeURIComponent(musicQuery)}&key=${encodeURIComponent(YOUTUBE_API_KEY)}`;
         const res = await fetch(endpoint);
         const data = await res.json();
 
@@ -1765,7 +1834,7 @@
           title: decodeHtml(item.snippet.title),
           artist: decodeHtml(item.snippet.channelTitle),
           album: 'YouTube Music Search',
-          genre: 'YouTube',
+          genre: 'Musik',
           art: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${item.id.videoId}/hqdefault.jpg`,
           sourceType: 'youtube',
           youtubeId: item.id.videoId,
@@ -1794,7 +1863,7 @@
     }
 
     /* =========================================================================
-       6. MEDIA SESSION API & PLAYBACK ACTIONS
+6. MEDIA SESSION API & PLAYBACK ACTIONS
        ========================================================================= */
     function updateMediaSession(track) {
       if (!('mediaSession' in navigator) || !track) return;
@@ -1918,7 +1987,7 @@
     }
 
     /* =========================================================================
-       7. LYRICS & QUEUE DRAWERS
+7. LYRICS & QUEUE DRAWERS
        ========================================================================= */
     function renderLyricsDrawer() {
       const trk = getTrack(state.currentTrackId);
@@ -1991,7 +2060,7 @@
     }
 
     /* =========================================================================
-       8. PAGE VIEWS
+8. PAGE VIEWS
        ========================================================================= */
     function renderTrackItemHtml(t, idx, playlistId = null, isSearchResult = false) {
       const isCur = t.id === state.currentTrackId;
@@ -2186,8 +2255,8 @@
         ${state.ytSearchResults.length ? `
           <div class="sec-head">
             <div>
-              <h2 class="sec-title">Hasil dari YouTube</h2>
-              <p class="sec-sub">${state.ytSearchResults.length} video musik siap diputar</p>
+              <h2 class="sec-title">Hasil Musik YouTube</h2>
+              <p class="sec-sub">${state.ytSearchResults.length} trek musik siap diputar</p>
             </div>
           </div>
           <div class="track-list-single" style="margin-bottom: 32px;">
@@ -2336,7 +2405,7 @@
     }
 
     /* =========================================================================
-       9. NAVIGATION, PLAYLISTS, YOUTUBE INPUT & SETTINGS HANDLERS
+9. NAVIGATION, PLAYLISTS, YOUTUBE INPUT & SETTINGS HANDLERS
        ========================================================================= */
     function navigate(page) {
       state.page = page;
@@ -2442,7 +2511,7 @@
     }
 
     /* =========================================================================
-       10. EVENT LISTENERS & INITIALIZATION
+10. EVENT LISTENERS & INITIALIZATION
        ========================================================================= */
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.page));
