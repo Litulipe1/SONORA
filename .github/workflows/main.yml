@@ -24,7 +24,12 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: |
+          for i in 1 2 3; do
+            gradle assembleDebug --refresh-dependencies && break
+            echo "Percobaan ke-$i gagal, menunggu 15 detik..."
+            sleep 15
+          done
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
